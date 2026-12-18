@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Management | ONKAR COMPUTER IT INSTITUTE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#1e293b}
+header{background:#123b70;color:white;padding:20px}
+header a{color:white;text-decoration:none}
+main{max-width:1150px;margin:25px auto;padding:15px}
+.panel{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #0001}
+h2{color:#123b70;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-weight:bold;margin:10px 0 6px}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px}
+button{border:0;border-radius:7px;padding:11px 16px;background:#123b70;color:white;cursor:pointer;margin:5px 3px}
+button:hover{background:#2563eb}
+button.danger{background:#dc2626}
+button.green{background:#15803d}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:12px;border-bottom:1px solid #e2e8f0;text-align:left}
+th{background:#eff6ff}
+.table-wrap{overflow-x:auto}
+#message{margin:12px 0;font-weight:bold}
+.status{font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h2 style="color:white">ONKAR COMPUTER IT INSTITUTE</h2>
+<a href="/admin/dashboard.html">← Back to Admin Dashboard</a>
+</header>
+<main>
+<section class="panel">
+<h2>Add New Staff</h2>
+<p>Staff Login तयार करण्यासाठी खालील माहिती भरा.</p>
+<form id="staffForm">
+<div class="grid">
+<div><label>Staff Name</label><input name="name" required maxlength="80"></div>
+<div><label>Mobile Number</label><input name="mobile" required maxlength="10" pattern="[0-9]{10}"></div>
+<div><label>Username</label><input name="username" required minlength="3" maxlength="30"></div>
+<div><label>Password</label><input name="password" type="password" required minlength="8"></div>
+</div>
+
+<div class="grid">
+<div>
+<label>Staff Photo (JPG / PNG / WEBP)</label>
+<input type="file" id="newStaffPhoto" accept="image/jpeg,image/png,image/webp">
+</div>
+<div>
+<label>Aadhaar Card (PDF / Image)</label>
+<input type="file" id="newStaffAadhaar" accept="image/jpeg,image/png,image/webp,application/pdf">
+</div>
+<div>
+<label>Consent Letter (PDF / Image)</label>
+<input type="file" id="newStaffConsent" accept="image/jpeg,image/png,image/webp,application/pdf">
+</div>
+<div>
+<label>Bank Passbook (PDF / Image)</label>
+<input type="file" id="newStaffPassbook" accept="image/jpeg,image/png,image/webp,application/pdf">
+</div>
+<div>
+<label>Staff Signature (JPG / PNG / WEBP - Max 1 MB)</label>
+<input type="file" id="newStaffSignature" accept="image/jpeg,image/png,image/webp">
+</div>
+</div>
+<button type="submit" id="saveBtn">Create Staff</button>
+</form>
+<div id="message"></div>
+</section>
+
+<section class="panel">
+<h2>Staff List</h2>
+<button type="button" onclick="loadStaff()">Refresh Staff List</button>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Staff ID</th><th>Name</th><th>Mobile</th><th>Username</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="staffRows"><tr><td colspan="6">Loading...</td></tr></tbody>
+</table>
+</div>
+</section>
+</main>
+<script>
+const message=document.getElementById("message");
+function showMessage(text,ok=true){
+ message.textContent=text;
+ message.style.color=ok?"green":"red";
+}
+async function api(url,options={}){
+ const response=await fetch(url,{
+  credentials:"same-origin",
+  ...options,
+  headers:{"Content-Type":"application/json",...(options.headers||{})}
+ });
+ const data=await response.json();
+ if(!response.ok||data.success===false)throw new Error(data.message||"Request failed");
+ return data;
+}
+
+async function resetStaffPassword(s){
+ const password=prompt("Enter NEW password for "+s.name+" (minimum 8 characters):");
+ if(password===null)return;
+
+ if(password.length<8){
+  showMessage("Password must be at least 8 characters.",false);
+  return;
+ }
+
+ if(!confirm("Reset password for "+s.name+"?"))return;
+
+ try{
+  await api("/api/admin/staff/"+encodeURIComponent(s.id),{
+   method:"PUT",
+   body:JSON.stringify({password})
+  });
+
+  showMessage("Password reset successfully for "+s.name+".");
+  showNewPassword(s,password);
+ }catch(e){
+  showMessage(e.message,false);
+ }
+}
+
+function showNewPassword(s,password){
+ const old=document.getElementById("newPasswordPanel");
+ if(old)old.remove();
+
+ const panel=document.createElement("section");
+ panel.id="newPasswordPanel";
+ panel.className="panel";
+
+ const heading=document.createElement("h2");
+ heading.textContent="New Staff Password";
+
+ const info=document.createElement("p");
+ info.textContent="Staff: "+s.name+" | Username: "+s.username;
+
+ const field=document.createElement("input");
+ field.type="password";
+ field.value=password;
+ field.readOnly=true;
+ field.id="newStaffPassword";
+
+ const show=document.createElement("button");
+ show.textContent="Show / Hide";
+ show.onclick=()=>{
+  field.type=field.type==="password"?"text":"password";
+ };
+
+ const copy=document.createElement("button");
+ copy.textContent="Copy Password";
+ copy.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(password);
+   showMessage("Password copied successfully.");
+  }catch(e){
+   field.type="text";
+   field.select();
+   document.execCommand("copy");
+   showMessage("Password copied.");
+  }
+ };
+
+ const note=document.createElement("p");
+ note.textContent="हा नवीन Password सुरक्षित ठेवा. जुना Password परत पाहता येणार नाही.";
+
+ panel.append(heading,info,field,show,copy,note);
+ document.querySelector("main").prepend(panel);
+}
+function fileToDataURL(file,maxMB,label) {
+ return new Promise((resolve,reject)=>{
+  if(!file){resolve("");return;}
+
+  if(file.size > maxMB*1024*1024){
+   reject(new Error(label+" must be below "+maxMB+" MB."));
+   return;
+  }
+
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(new Error(label+" could not be read."));
+  reader.readAsDataURL(file);
+ });
+}
+
+function chooseStaffFile(accept) {
+ return new Promise(resolve=>{
+  const input=document.createElement("input");
+  input.type="file";
+  input.accept=accept;
+  input.onchange=()=>resolve(input.files[0] || null);
+  input.click();
+ });
+}
+
+async function uploadStaffPhoto(s) {
+ try {
+  const file=await chooseStaffFile("image/jpeg,image/png,image/webp");
+  if(!file)return;
+
+  const photo=await fileToDataURL(file,1.5,"Staff photo");
+
+  await api("/api/admin/staff/"+encodeURIComponent(s.id),{
+   method:"PUT",
+   body:JSON.stringify({photo})
+  });
+
+  showMessage("Staff photo updated for "+s.name+".");
+  await loadStaff();
+ } catch(e) {
+  showMessage(e.message,false);
+ }
+}
+
+async function uploadStaffAadhaar(s) {
+ try {
+  const file=await chooseStaffFile("image/jpeg,image/png,image/webp,application/pdf");
+  if(!file)return;
+
+  const aadhaar=await fileToDataURL(file,2,"Aadhaar Card");
+
+  await api("/api/admin/staff/"+encodeURIComponent(s.id),{
+   method:"PUT",
+   body:JSON.stringify({documents:{aadhaar}})
+  });
+
+  showMessage("Aadhaar Card uploaded for "+s.name+".");
+  await loadStaff();
+ } catch(e) {
+  showMessage(e.message,false);
+ }
+}
+
+async function uploadStaffSignature(s) {
+ try {
+  const file=await chooseStaffFile("image/jpeg,image/png,image/webp");
+  if(!file)return;
+
+  const signature=await fileToDataURL(file,1,"Staff Signature");
+
+  await api("/api/admin/staff/"+encodeURIComponent(s.id),{
+   method:"PUT",
+   body:JSON.stringify({documents:{signature}})
+  });
+
+  showMessage("Signature uploaded for "+s.name+".");
+  await loadStaff();
+ } catch(e) {
+  showMessage(e.message,false);
+ }
+}
+async function uploadStaffDocument(s) {
+ const choice=prompt(
+  "Select document type:\n1 = Aadhaar Card\n2 = Consent Letter\n3 = Bank Passbook"
+ );
+
+ if(choice===null)return;
+
+ const map={
+  "1":{key:"aadhaar",label:"Aadhaar Card"},
+  "2":{key:"consent",label:"Consent Letter"},
+  "3":{key:"passbook",label:"Bank Passbook"}
+ };
+
+ const selected=map[choice.trim()];
+
+ if(!selected){
+  showMessage("Invalid document selection.",false);
+  return;
+ }
+
+ try {
+  const file=await chooseStaffFile("image/jpeg,image/png,image/webp,application/pdf");
+  if(!file)return;
+
+  const data=await fileToDataURL(file,2,selected.label);
+  const documents={};
+  documents[selected.key]=data;
+
+  await api("/api/admin/staff/"+encodeURIComponent(s.id),{
+   method:"PUT",
+   body:JSON.stringify({documents})
+  });
+
+  showMessage(selected.label+" uploaded for "+s.name+".");
+  await loadStaff();
+ } catch(e) {
+  showMessage(e.message,false);
+ }
+}
+
+async function viewStaffDocuments(s) {
+ try {
+  const data=await api("/api/admin/staff/"+encodeURIComponent(s.id)+"/documents");
+  const docs=data.documents || {};
+
+  const old=document.getElementById("staffDocumentsPanel");
+  if(old)old.remove();
+
+  const panel=document.createElement("section");
+  panel.className="panel";
+  panel.id="staffDocumentsPanel";
+
+  const title=document.createElement("h2");
+  title.textContent="Documents - "+s.name;
+  panel.appendChild(title);
+
+  const photoLine=document.createElement("p");
+  const photoHeading=document.createElement("strong");
+  photoHeading.textContent="Staff Photo: ";
+  photoLine.appendChild(photoHeading);
+
+  if(data.photo) {
+   const photoLink=document.createElement("a");
+   photoLink.href=data.photo;
+   photoLink.target="_blank";
+   photoLink.rel="noopener";
+   photoLink.textContent="View / Open Photo";
+   photoLine.appendChild(photoLink);
+
+   const photoPreview=document.createElement("img");
+   photoPreview.src=data.photo;
+   photoPreview.alt="Staff Photo";
+   photoPreview.style.display="block";
+   photoPreview.style.maxWidth="140px";
+   photoPreview.style.maxHeight="140px";
+   photoPreview.style.objectFit="contain";
+   photoPreview.style.marginTop="10px";
+   photoLine.appendChild(photoPreview);
+  } else {
+   photoLine.appendChild(document.createTextNode("Not uploaded"));
+  }
+
+  panel.appendChild(photoLine);
+
+  const names=[
+   ["aadhaar","Aadhaar Card"],
+   ["consent","Consent Letter"],
+   ["passbook","Bank Passbook"],
+   ["signature","Staff Signature"]
+  ];
+
+  names.forEach(([key,label])=>{
+   const line=document.createElement("p");
+   const heading=document.createElement("strong");
+   heading.textContent=label+": ";
+   line.appendChild(heading);
+
+   if(docs[key]){
+    const link=document.createElement("a");
+    link.href=docs[key];
+    link.target="_blank";
+    link.rel="noopener";
+    link.textContent="View / Open";
+    line.appendChild(link);
+   } else {
+    line.appendChild(document.createTextNode("Not uploaded"));
+   }
+
+   panel.appendChild(line);
+  });
+
+  const close=document.createElement("button");
+  close.textContent="Close Documents";
+  close.onclick=()=>panel.remove();
+  panel.appendChild(close);
+
+  document.querySelector("main").prepend(panel);
+  panel.scrollIntoView({behavior:"smooth"});
+ } catch(e) {
+  showMessage(e.message,false);
+ }
+}
+async function loadStaff(){
+ const rows=document.getElementById("staffRows");
+ rows.innerHTML='<tr><td colspan="6">Loading...</td></tr>';
+ try{
+  const data=await api("/api/admin/staff");
+  rows.innerHTML="";
+  if(!data.staff||data.staff.length===0){
+   rows.innerHTML='<tr><td colspan="6">No staff records found.</td></tr>';
+   return;
+  }
+  data.staff.forEach(s=>{
+   const tr=document.createElement("tr");
+   const values=[s.id,s.name,s.mobile,s.username,s.active?"Active":"Deactivated"];
+   values.forEach((v,i)=>{
+    const td=document.createElement("td");
+    td.textContent=v??"";
+    if(i===4)td.className="status";
+    tr.appendChild(td);
+   });
+   const action=document.createElement("td");
+   const edit=document.createElement("button");
+   edit.textContent="Edit";
+   edit.onclick=()=>editStaff(s);
+   const toggle=document.createElement("button");
+   toggle.textContent=s.active?"Deactivate":"Activate";
+   toggle.className=s.active?"danger":"green";
+   toggle.onclick=()=>toggleStaff(s);
+   const reset=document.createElement("button");
+   reset.textContent="Reset Password";
+   reset.className="green";
+   reset.onclick=()=>resetStaffPassword(s);
+   const uploadPhoto=document.createElement("button");
+   uploadPhoto.textContent="Upload Photo";
+   uploadPhoto.className="green";
+   uploadPhoto.onclick=()=>uploadStaffPhoto(s);
+
+   const uploadAadhaar=document.createElement("button");
+   uploadAadhaar.textContent="Upload Aadhaar";
+   uploadAadhaar.onclick=()=>uploadStaffAadhaar(s);
+
+   const uploadSignature=document.createElement("button");
+   uploadSignature.textContent="Upload Signature";
+   uploadSignature.className="green";
+   uploadSignature.onclick=()=>uploadStaffSignature(s);
+
+   const viewDocuments=document.createElement("button");
+   viewDocuments.textContent="View Documents";
+   viewDocuments.onclick=()=>viewStaffDocuments(s);
+
+   action.append(edit,toggle,reset,uploadPhoto,uploadAadhaar,uploadSignature,viewDocuments);
+   tr.appendChild(action);
+   rows.appendChild(tr);
+  });
+ }catch(e){
+  rows.innerHTML='<tr><td colspan="6">Could not load staff.</td></tr>';
+  showMessage(e.message,false);
+ }
+}
+document.getElementById("staffForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const form=e.currentTarget;
+ const btn=document.getElementById("saveBtn");
+ btn.disabled=true;
+
+ try{
+  const payload=Object.fromEntries(new FormData(form).entries());
+
+  const photoFile=document.getElementById("newStaffPhoto").files[0];
+  const aadhaarFile=document.getElementById("newStaffAadhaar").files[0];
+  const consentFile=document.getElementById("newStaffConsent").files[0];
+  const passbookFile=document.getElementById("newStaffPassbook").files[0];
+  const signatureFile=document.getElementById("newStaffSignature").files[0];
+
+  if(photoFile)payload.photo=await fileToDataURL(photoFile,1.5,"Staff photo");
+
+  const documents={};
+
+  if(aadhaarFile)documents.aadhaar=await fileToDataURL(aadhaarFile,2,"Aadhaar Card");
+  if(consentFile)documents.consent=await fileToDataURL(consentFile,2,"Consent Letter");
+  if(passbookFile)documents.passbook=await fileToDataURL(passbookFile,2,"Bank Passbook");
+  if(signatureFile)documents.signature=await fileToDataURL(signatureFile,1,"Staff Signature");
+
+  if(Object.keys(documents).length)payload.documents=documents;
+
+  const data=await api("/api/admin/staff",{
+   method:"POST",
+   body:JSON.stringify(payload)
+  });
+
+  showMessage("Staff created successfully. Staff ID: "+data.staff.id);
+  form.reset();
+  await loadStaff();
+
+ }catch(err){
+  showMessage(err.message,false);
+ }finally{
+  btn.disabled=false;
+ }
+});async function toggleStaff(s){
+ if(!confirm((s.active?"Deactivate ":"Activate ")+s.name+"?"))return;
+ try{
+  await api("/api/admin/staff/"+encodeURIComponent(s.id),{
+   method:"PUT",body:JSON.stringify({active:!s.active})
+  });
+  showMessage("Staff status updated.");
+  await loadStaff();
+ }catch(e){showMessage(e.message,false)}
+}
+async function editStaff(s){
+ const name=prompt("Staff Name:",s.name);
+ if(name===null)return;
+ const mobile=prompt("10 digit Mobile:",s.mobile);
+ if(mobile===null)return;
+ if(!/^[0-9]{10}$/.test(mobile)){showMessage("Enter valid 10 digit mobile.",false);return}
+ try{
+  await api("/api/admin/staff/"+encodeURIComponent(s.id),{
+   method:"PUT",body:JSON.stringify({name,mobile})
+  });
+  showMessage("Staff details updated.");
+  await loadStaff();
+ }catch(e){showMessage(e.message,false)}
+}
+loadStaff();
+</script>
+</body>
+</html>

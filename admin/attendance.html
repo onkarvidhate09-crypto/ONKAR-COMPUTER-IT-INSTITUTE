@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Report | ONKAR COMPUTER IT INSTITUTE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#1e293b}
+header{background:#123b70;color:white;padding:18px 25px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;background:#2563eb;padding:10px 14px;border-radius:6px}
+main{max-width:1200px;margin:25px auto;padding:0 15px}
+.panel{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0000000c;margin-bottom:18px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+label{display:block;font-weight:bold;margin-bottom:7px}
+input,select,button{padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:14px}
+button{background:#123b70;color:white;cursor:pointer;border:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{background:#eff6ff;padding:15px 22px;border-radius:8px;min-width:130px}
+.stat strong{display:block;font-size:25px;margin-top:5px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #e2e8f0;font-size:14px}
+th{background:#eff6ff;color:#123b70}
+.present{color:#15803d;font-weight:bold}
+.absent{color:#dc2626;font-weight:bold}
+#message{margin:12px 0;color:#dc2626}
+@media(max-width:600px){header{padding:15px}main{margin:15px auto}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h2 style="margin:0">ONKAR COMPUTER IT INSTITUTE</h2>
+    <p style="margin:5px 0 0">Admin Attendance Report</p>
+  </div>
+  <a href="/admin/dashboard.html">Back to Dashboard</a>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Staff Daily Day Close Report</h2><div class="table-wrap"><table style="min-width:1100px"><thead><tr><th>Staff Name</th><th>Total Students</th><th>Present</th><th>Absent</th><th>Missing Attendance</th><th>Pending Study</th><th>Day Close Status</th></tr></thead><tbody id="staffReportRows"><tr><td colspan="7">Loading...</td></tr></tbody></table></div></section><section class="panel"><h2>Student Attendance</h2>
+    <div class="filters">
+      <div>
+        <label for="attendanceDate">Select Date</label>
+        <input type="date" id="attendanceDate">
+      </div>
+      <div>
+        <label for="statusFilter">Attendance Status</label>
+        <select id="statusFilter">
+          <option value="all">All</option>
+          <option value="present">Present</option>
+          <option value="absent">Absent</option>
+        </select>
+      </div>
+      <button onclick="loadAttendance()">Search</button>
+      <button onclick="window.print()">Print Report</button>
+    </div>
+    <p id="message"></p>
+  </section>
+
+  <section class="panel">
+    <div class="stats">
+      <div class="stat">Total Records<strong id="total">0</strong></div>
+      <div class="stat">Present<strong id="present">0</strong></div>
+      <div class="stat">Absent<strong id="absent">0</strong></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sr. No.</th>
+            <th>Date</th>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Mobile</th>
+            <th>Staff Name</th>
+            <th>Attendance</th>
+          </tr>
+        </thead>
+        <tbody id="attendanceRows">
+          <tr><td colspan="7">Loading attendance...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+let allRecords = []; let allStaffReports = [];
+
+function renderStaffReports(){
+  const tbody = document.getElementById("staffReportRows");
+  if(!tbody) return;
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  if(!allStaffReports.length){
+    tbody.innerHTML = '<tr><td colspan="7">No staff report available.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = allStaffReports.map(s => `<tr>
+    <td>${safe(s.staffName)}</td>
+    <td>${safe(s.totalStudents)}</td>
+    <td>${safe(s.presentCount)}</td>
+    <td>${safe(s.absentCount)}</td>
+    <td>${safe((s.missingAttendance || []).join(", ") || "None")}</td>
+    <td>${safe((s.pendingStudy || []).join(", ") || "None")}</td>
+    <td>${s.dayClosed ? "DAY CLOSED" : "PENDING"}</td>
+  </tr>`).join("");
+}
+
+function localToday(){
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const values = Object.fromEntries(
+    parts.map(part => [part.type, part.value])
+  );
+
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
+async function loadAttendance(){
+  const message = document.getElementById("message");
+  const tbody = document.getElementById("attendanceRows");
+  message.textContent = "";
+
+  try {
+    const response = await fetch("/api/admin/attendance?date=" + encodeURIComponent(document.getElementById("attendanceDate").value), {
+      credentials:"same-origin"
+    });
+
+    if(response.status === 401 || response.status === 403){
+      location.href = "/admin/index.html";
+      return;
+    }
+
+    const data = await response.json();
+    if(!response.ok || data.success === false){
+      throw new Error(data.message || "Unable to load attendance.");
+    }
+
+    allRecords = data.records || data.data?.records || [];
+    allStaffReports = data.staffReports || data.data?.staffReports || [];
+    renderStaffReports();
+    renderAttendance();
+  } catch(error) {
+    message.textContent = error.message;
+    tbody.innerHTML = '<tr><td colspan="7">Unable to load records.</td></tr>';
+  }
+}
+
+function renderAttendance(){
+  const date = document.getElementById("attendanceDate").value;
+  const status = document.getElementById("statusFilter").value;
+  const tbody = document.getElementById("attendanceRows");
+
+  const filtered = allRecords.filter(r => {
+    const dateMatch = !date || String(r.date).slice(0,10) === date;
+    const statusMatch = status === "all" ||
+      String(r.status).toLowerCase() === status;
+    return dateMatch && statusMatch;
+  });
+
+  const presentCount = filtered.filter(r =>
+    String(r.status).toLowerCase() === "present"
+  ).length;
+
+  const absentCount = filtered.filter(r =>
+    String(r.status).toLowerCase() === "absent"
+  ).length;
+
+  document.getElementById("total").textContent = filtered.length;
+  document.getElementById("present").textContent = presentCount;
+  document.getElementById("absent").textContent = absentCount;
+
+  filtered.sort((a,b) => String(a.studentName).localeCompare(String(b.studentName)));
+
+  if(!filtered.length){
+    tbody.innerHTML = '<tr><td colspan="7">No attendance records found for this date.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((r,i) => {
+    const isPresent = String(r.status).toLowerCase() === "present";
+    const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[c]);
+
+    return `<tr>
+      <td>${i+1}</td>
+      <td>${safe(String(r.date || "").slice(0,10))}</td>
+      <td>${safe(r.studentName)}</td>
+      <td>${safe(r.course)}</td>
+      <td>${safe(r.mobile)}</td>
+      <td>${safe(r.staffName)}</td>
+      <td class="${isPresent ? "present" : "absent"}">${isPresent ? "PRESENT" : "ABSENT"}</td>
+    </tr>`;
+  }).join("");
+}
+
+document.getElementById("attendanceDate").value = localToday();
+document.getElementById("attendanceDate").max = localToday();
+document.getElementById("attendanceDate").addEventListener("change",loadAttendance);
+document.getElementById("statusFilter").addEventListener("change",renderAttendance);
+loadAttendance();
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Panel | ONKAR COMPUTER IT INSTITUTE</title>
+<link rel="stylesheet" href="admin.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172554}
+.exam-header{
+    background:linear-gradient(120deg,#101d45,#4338ca);
+    color:white;padding:22px 5%;display:flex;
+    justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;
+}
+.exam-header h1{font-size:23px;margin:0}
+.exam-header a{
+    color:white;text-decoration:none;background:#ffffff20;
+    border:1px solid #ffffff55;padding:10px 16px;border-radius:9px;
+}
+.exam-container{max-width:1250px;margin:25px auto;padding:0 18px}
+.exam-intro{
+    background:white;padding:20px;border-radius:14px;
+    margin-bottom:20px;box-shadow:0 3px 15px #0000000d;
+}
+.exam-intro h2{margin:0 0 8px;color:#1e3a8a}
+.exam-intro p{margin:0;color:#64748b}
+footer{text-align:center;padding:20px;color:#64748b}
+
+/* ===== EXAM-PANEL-PROFESSIONAL-LAYOUT ===== */
+* {
+    box-sizing: border-box !important;
+}
+
+html, body {
+    width: 100% !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body {
+    display: block !important;
+    position: relative !important;
+    overflow-x: hidden !important;
+    background: #f1f5f9 !important;
+    font-family: Arial, sans-serif !important;
+}
+
+/* Full-width top header */
+.exam-header {
+    display: flex !important;
+    position: relative !important;
+    width: 100% !important;
+    min-height: 76px !important;
+    margin: 0 !important;
+    padding: 18px 5% !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 15px !important;
+    flex-wrap: wrap !important;
+    background: linear-gradient(120deg,#101d45,#4338ca) !important;
+    color: #fff !important;
+}
+
+.exam-header h1 {
+    margin: 0 !important;
+    color: #fff !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+}
+
+.exam-header a {
+    display: inline-block !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    background: #ffffff20 !important;
+    border: 1px solid #ffffff70 !important;
+    border-radius: 9px !important;
+    padding: 11px 17px !important;
+    white-space: nowrap !important;
+}
+
+/* Main page width */
+main.exam-container,
+.container.exam-container {
+    display: block !important;
+    position: relative !important;
+    width: calc(100% - 40px) !important;
+    max-width: 1180px !important;
+    min-width: 0 !important;
+    margin: 25px auto !important;
+    padding: 0 !important;
+    float: none !important;
+}
+
+/* Intro card */
+.exam-intro {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 22px !important;
+    padding: 22px 25px !important;
+    background: #fff !important;
+    border-radius: 14px !important;
+    box-shadow: 0 3px 15px #0000000d !important;
+}
+
+.exam-intro h2 {
+    margin: 0 0 9px !important;
+    color: #1e3a8a !important;
+    font-size: 22px !important;
+}
+
+.exam-intro p {
+    margin: 0 !important;
+    color: #64748b !important;
+    line-height: 1.6 !important;
+}
+
+/* Exam sections */
+main.exam-container > section {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+main.exam-container .ec-panel,
+main.exam-container #ecCourseManagement,
+main.exam-container #ecExamSetup,
+main.exam-container #ecPermission,
+main.exam-container #ecPractical {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 0 22px !important;
+    padding: 22px !important;
+    float: none !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-shadow: 0 3px 15px #0000000d !important;
+}
+
+/* Headings and form fields */
+main.exam-container h2,
+main.exam-container h3 {
+    color: #1e3a8a !important;
+    line-height: 1.4 !important;
+}
+
+main.exam-container input,
+main.exam-container select,
+main.exam-container textarea {
+    max-width: 100% !important;
+    min-height: 38px !important;
+    border-radius: 7px !important;
+}
+
+main.exam-container button {
+    min-height: 35px !important;
+    border-radius: 7px !important;
+    cursor: pointer !important;
+}
+
+/* Footer */
+footer {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    margin: 25px 0 0 !important;
+    padding: 20px !important;
+    text-align: center !important;
+    color: #64748b !important;
+    background: transparent !important;
+    clear: both !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 700px) {
+    .exam-header {
+        padding: 17px 16px !important;
+        align-items: flex-start !important;
+        flex-direction: column !important;
+    }
+
+    .exam-header h1 {
+        font-size: 18px !important;
+        line-height: 1.4 !important;
+    }
+
+    main.exam-container,
+    .container.exam-container {
+        width: calc(100% - 24px) !important;
+        margin: 15px auto !important;
+    }
+
+    .exam-intro {
+        padding: 17px !important;
+    }
+
+    main.exam-container .ec-panel,
+    main.exam-container #ecCourseManagement,
+    main.exam-container #ecExamSetup,
+    main.exam-container #ecPermission,
+    main.exam-container #ecPractical {
+        padding: 15px !important;
+        margin-bottom: 15px !important;
+    }
+}
+/* ===== END EXAM-PANEL-PROFESSIONAL-LAYOUT ===== */
+</style>
+</head>
+<body>
+<header class="exam-header">
+    <h1>ONKAR COMPUTER IT INSTITUTE - EXAM PANEL</h1>
+    <a href="/admin/dashboard.html">← Back to Admin Dashboard</a>
+</header>
+<main class="container exam-container">
+    <div class="exam-intro">
+        <h2>Course Exam Management</h2>
+        <p>Course तयार करा, MCQ प्रश्न जोडा, Exam Permission द्या आणि Practical Answers तपासा.</p>
+    </div>
+</main>
+<footer>© 2026 ONKAR COMPUTER IT INSTITUTE</footer>
+<script src="/admin/exam-certificate.js?v=20261216-final-v2"></script>
+</body>
+</html>

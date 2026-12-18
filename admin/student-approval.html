@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Approval | Admin</title>
+<link rel="stylesheet" href="admin.css">
+<style>
+*{box-sizing:border-box}
+body{
+ display:block!important;min-height:100vh!important;width:100%!important;
+ margin:0!important;padding:0!important;align-items:initial!important;
+ justify-content:initial!important;font-family:Arial,sans-serif;
+ background:#f3f6fb;color:#172033
+}
+.top{background:#172554;color:white;padding:18px 25px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.top a{color:white;text-decoration:none;background:#334155;padding:10px 15px;border-radius:7px}
+.container{max-width:1250px;margin:25px auto;padding:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.stat,.panel{background:white;padding:18px;border-radius:12px;box-shadow:0 3px 12px #00000010;margin-bottom:18px}
+.stat h2{margin:5px 0;color:#1d4ed8}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+input,select,textarea,button{padding:10px;border:1px solid #cbd5e1;border-radius:7px;font-size:14px}
+input,select,textarea{max-width:100%}
+button{cursor:pointer;border:0;color:white;background:#2563eb}
+button:disabled{opacity:.5;cursor:not-allowed}
+.approve{background:#15803d}.reject{background:#dc2626}
+.view{background:#475569}.edit{background:#d97706}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{padding:12px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:14px}
+th{background:#eff6ff}
+.table-wrap{overflow-x:auto}
+.status{padding:5px 9px;border-radius:20px;background:#e2e8f0}
+.message{padding:12px;border-radius:8px;margin:12px 0;white-space:pre-wrap}
+.success{background:#dcfce7;color:#166534}
+.error{background:#fee2e2;color:#991b1b}
+.photo{width:45px;height:45px;object-fit:cover;border-radius:50%}
+.small{font-size:12px;color:#64748b}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:9999;overflow-y:auto;padding:20px}
+.modal-box{background:white;max-width:850px;margin:25px auto;padding:22px;border-radius:12px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #ddd;padding-bottom:10px}
+.close{background:#64748b}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:15px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%}
+.form-group.full{grid-column:1/-1}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:15px}
+.doc-card{border:1px solid #ddd;border-radius:9px;padding:12px;overflow-wrap:anywhere}
+.doc-card img{max-width:100%;max-height:220px;object-fit:contain;display:block;margin:10px auto}
+.doc-card a{display:inline-block;margin-top:8px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:600px){.container{padding:8px}.modal{padding:7px}.modal-box{padding:14px;margin:10px auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div>
+  <h2>ONKAR COMPUTER IT INSTITUTE</h2>
+  <div>Student Admission Approval</div>
+ </div>
+ <a href="dashboard.html">Admin Dashboard</a>
+</header>
+
+<main class="container">
+ <div class="stats">
+  <div class="stat"><div>Total Students</div><h2 id="total">0</h2></div>
+  <div class="stat"><div>Pending Approval</div><h2 id="pending">0</h2></div>
+  <div class="stat"><div>Approved</div><h2 id="approved">0</h2></div>
+  <div class="stat"><div>Rejected</div><h2 id="rejected">0</h2></div>
+ </div>
+
+ <section class="panel">
+  <h2>Student Admission List</h2>
+  <div id="message"></div>
+  <div class="filters">
+   <input id="search" placeholder="Search name / mobile / ID">
+   <select id="filter">
+    <option value="all">All Students</option>
+    <option value="pending">Pending</option>
+    <option value="approved">Approved</option>
+    <option value="rejected">Rejected</option>
+    <option value="inactive">Inactive</option>
+   </select>
+   <button onclick="loadStudents()">Refresh</button>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Photo</th><th>Student ID</th><th>Login ID</th><th>Password</th><th>Name</th><th>Mobile</th>
+      <th>Course</th><th>Staff</th><th>Status</th><th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="studentRows">
+     <tr><td colspan="10">Loading...</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
+</main>
+
+<!-- VIEW MODAL -->
+<div class="modal" id="viewModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2>Student Details</h2>
+   <button class="close" onclick="closeModal('viewModal')">Close</button>
+  </div>
+  <div id="viewContent"></div>
+ </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal" id="editModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2>Edit Student Information</h2>
+   <button class="close" onclick="closeModal('editModal')">Close</button>
+  </div>
+
+  <div id="editMessage"></div>
+
+  <form id="editForm">
+   <input type="hidden" id="editId">
+
+   <div class="form-grid">
+    <div class="form-group">
+     <label>Student Name</label>
+     <input id="editName" required maxlength="100">
+    </div>
+    <div class="form-group">
+     <label>Father Name</label>
+     <input id="editFatherName" maxlength="100">
+    </div>
+    <div class="form-group">
+     <label>Mobile Number</label>
+     <input id="editMobile" maxlength="10" inputmode="numeric" required>
+    </div>
+    <div class="form-group">
+     <label>Aadhaar Number</label>
+     <input id="editAadhaar" maxlength="12" inputmode="numeric">
+    </div>
+    <div class="form-group">
+     <label>Date of Birth</label>
+     <input id="editDob" type="date">
+    </div>
+    <div class="form-group">
+     <label>Gender</label>
+     <select id="editGender">
+      <option value="">Select Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+     </select>
+    </div>
+    <div class="form-group">
+     <label>Course</label>
+     <input id="editCourse" maxlength="100">
+    </div>
+    <div class="form-group full">
+     <label>Address</label>
+     <textarea id="editAddress" rows="3" maxlength="300"></textarea>
+    </div>
+   </div>
+
+   <h3>Update Documents (Optional)</h3>
+   <p class="small">If you do not select a new file, the existing document will remain unchanged.</p>
+
+   <div class="form-grid">
+    <div class="form-group">
+     <label>New Photo (Image only)</label>
+     <input type="file" id="editPhoto" accept="image/jpeg,image/png,image/webp">
+    </div>
+    <div class="form-group">
+     <label>New Signature (Image only)</label>
+     <input type="file" id="editSignature" accept="image/jpeg,image/png,image/webp">
+    </div>
+    <div class="form-group">
+     <label>New Aadhaar Document</label>
+     <input type="file" id="editAadhaarDocument" accept="image/jpeg,image/png,image/webp,application/pdf">
+    </div>
+    <div class="form-group">
+     <label>New Declaration Document</label>
+     <input type="file" id="editDeclarationDocument" accept="image/jpeg,image/png,image/webp,application/pdf">
+    </div>
+   </div>
+
+   <div class="modal-actions">
+    <button type="submit" id="saveEdit">Save Changes</button>
+    <button type="button" class="close" onclick="closeModal('editModal')">Cancel</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<script>
+let students = [];
+
+function safe(value) {
+ return String(value ?? "").replace(/[&<>"']/g, function(ch) {
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+ });
+}
+
+function showMessage(text,type="success") {
+ const box=document.getElementById("message");
+ box.className="message "+type;
+ box.textContent=text;
+}
+
+async function api(url,options={}) {
+ const response=await fetch(url,{
+  credentials:"same-origin",
+  ...options,
+  headers:{
+   ...(options.headers||{}),
+   ...(options.body ? {"Content-Type":"application/json"} : {})
+  }
+ });
+ let result;
+ try { result=await response.json(); }
+ catch(e) { throw new Error("Server returned an invalid response."); }
+ if(!response.ok || result.success===false) {
+  throw new Error(result.message || "Request failed.");
+ }
+ return result;
+}
+
+function openModal(id) {
+ document.getElementById(id).style.display="block";
+}
+function closeModal(id) {
+ document.getElementById(id).style.display="none";
+}
+
+document.querySelectorAll(".modal").forEach(modal=>{
+ modal.addEventListener("click",e=>{
+  if(e.target===modal) modal.style.display="none";
+ });
+});
+
+function statusText(status) {
+ return safe(status || "pending");
+}
+
+function renderStudents() {
+ const search=document.getElementById("search").value.toLowerCase().trim();
+ const filter=document.getElementById("filter").value;
+
+ const filtered=students.filter(s=>{
+  const text=[s.id,s.name,s.mobile,s.fatherName,s.course,s.staffName]
+   .join(" ").toLowerCase();
+  const status=String(s.status||"pending").toLowerCase();
+  const statusMatch=filter==="all" || status===filter;
+  return statusMatch && text.includes(search);
+ });
+
+ const tbody=document.getElementById("studentRows");
+
+ if(!filtered.length) {
+  tbody.innerHTML='<tr><td colspan="10">No students found.</td></tr>';
+  return;
+ }
+
+ tbody.innerHTML=filtered.map(s=>{
+  const photo=s.photo && String(s.photo).startsWith("data:image/")
+   ? `<img class="photo" src="${safe(s.photo)}" alt="Photo">`
+   : "-";
+
+  const actions=`
+   <div class="actions">
+    <button class="view" onclick="viewStudent('${safe(s.id)}')">View</button>
+    <button class="edit" onclick="editStudent('${safe(s.id)}')">Edit</button>
+    ${String(s.status).toLowerCase()==="pending" ? `
+     <button class="approve" onclick="approveStudent('${safe(s.id)}')">Approve</button>
+     <button class="reject" onclick="rejectStudent('${safe(s.id)}')">Reject</button>
+    ` : ""}
+   </div>`;
+
+  return `<tr>
+   <td>${photo}</td>
+   <td>${safe(s.id)}</td>
+   <td>${String(s.status).toLowerCase()==="approved" ? safe(s.username || "-") : "-"}</td>
+   <td>${String(s.status).toLowerCase()==="approved" ? safe(s.username || "-") : "-"}</td>
+   <td><strong>${safe(s.name)}</strong><br><span class="small">${safe(s.fatherName)}</span></td>
+   <td>${safe(s.mobile)}</td>
+   <td>${safe(s.course)}</td>
+   <td>${safe(s.staffName)}</td>
+   <td><span class="status">${statusText(s.status)}</span></td>
+   <td>${actions}</td>
+  </tr>`;
+ }).join("");
+}
+
+async function loadStudents() {
+ const tbody=document.getElementById("studentRows");
+ tbody.innerHTML='<tr><td colspan="10">Loading...</td></tr>';
+
+ try {
+  const result=await api("/api/admin/students");
+  students=result.students || result.data?.students || [];
+
+  document.getElementById("total").textContent=students.length;
+  document.getElementById("pending").textContent=students.filter(s=>s.status==="pending").length;
+  document.getElementById("approved").textContent=students.filter(s=>s.status==="approved").length;
+  document.getElementById("rejected").textContent=students.filter(s=>s.status==="rejected").length;
+
+  renderStudents();
+ } catch(error) {
+  tbody.innerHTML='<tr><td colspan="10">Unable to load students.</td></tr>';
+  showMessage(error.message,"error");
+ }
+}
+
+function getStudent(id) {
+ return students.find(s=>String(s.id)===String(id));
+}
+
+function documentCard(title,data) {
+ if(!data) {
+  return `<div class="doc-card"><strong>${safe(title)}</strong><p>Not uploaded</p></div>`;
+ }
+
+ const value=String(data);
+ const isImage=value.startsWith("data:image/");
+ const isPdf=value.startsWith("data:application/pdf");
+
+ let preview="";
+ if(isImage) {
+  preview=`<img src="${safe(value)}" alt="${safe(title)}">`;
+ } else if(isPdf) {
+  preview=`<p>PDF document uploaded.</p>`;
+ } else {
+  preview=`<p>Document available, but preview format is unsupported.</p>`;
+ }
+
+ return `<div class="doc-card">
+  <strong>${safe(title)}</strong>
+  ${preview}
+  <a href="${safe(value)}" target="_blank" rel="noopener">Open / View Document</a>
+ </div>`;
+}
+
+function viewStudent(id) {
+ const s=getStudent(id);
+ if(!s) return showMessage("Student not found.","error");
+
+ document.getElementById("viewContent").innerHTML=`
+  <div class="form-grid">
+   <div><strong>Student ID:</strong> ${safe(s.id)}</div>
+   <div><strong>Name:</strong> ${safe(s.name)}</div>
+   <div><strong>Father Name:</strong> ${safe(s.fatherName)}</div>
+   <div><strong>Mobile:</strong> ${safe(s.mobile)}</div>
+   <div><strong>Aadhaar:</strong> ${safe(s.aadhaarNumber)}</div>
+   <div><strong>Date of Birth:</strong> ${safe(s.dob)}</div>
+   <div><strong>Gender:</strong> ${safe(s.gender)}</div>
+   <div><strong>Course:</strong> ${safe(s.course)}</div>
+   <div><strong>Staff:</strong> ${safe(s.staffName)}</div>
+   <div><strong>Status:</strong> ${safe(s.status)}</div>
+   <div class="form-group full"><strong>Address:</strong> ${safe(s.address)}</div>
+  </div>
+  <h3>Uploaded Documents</h3>
+  <div class="doc-grid">
+   ${documentCard("Student Photo",s.photo)}
+   ${documentCard("Signature",s.signature)}
+   ${documentCard("Aadhaar Document",s.aadhaarDocument)}
+   ${documentCard("Declaration / Consent",s.declarationDocument)}
+  </div>
+ `;
+ openModal("viewModal");
+}
+
+function editStudent(id) {
+ const s=getStudent(id);
+ if(!s) return showMessage("Student not found.","error");
+
+ document.getElementById("editId").value=s.id;
+ document.getElementById("editName").value=s.name||"";
+ document.getElementById("editFatherName").value=s.fatherName||"";
+ document.getElementById("editMobile").value=s.mobile||"";
+ document.getElementById("editAadhaar").value=s.aadhaarNumber||"";
+ document.getElementById("editDob").value=s.dob||"";
+ document.getElementById("editGender").value=s.gender||"";
+ document.getElementById("editCourse").value=s.course||"";
+ document.getElementById("editAddress").value=s.address||"";
+
+ document.getElementById("editPhoto").value="";
+ document.getElementById("editSignature").value="";
+ document.getElementById("editAadhaarDocument").value="";
+ document.getElementById("editDeclarationDocument").value="";
+ document.getElementById("editMessage").textContent="";
+
+ openModal("editModal");
+}
+
+function fileToDataURL(file) {
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(new Error("Unable to read selected file."));
+  reader.readAsDataURL(file);
+ });
+}
+
+async function readOptionalFile(inputId,allowedTypes) {
+ const input=document.getElementById(inputId);
+ const file=input.files[0];
+ if(!file) return undefined;
+
+ if(file.size>2*1024*1024) {
+  throw new Error(file.name+" exceeds the 2 MB limit.");
+ }
+ if(!allowedTypes.includes(file.type)) {
+  throw new Error("Unsupported file type: "+file.name);
+ }
+ return await fileToDataURL(file);
+}
+
+document.getElementById("editForm").addEventListener("submit",async function(e) {
+ e.preventDefault();
+
+ const saveButton=document.getElementById("saveEdit");
+ const message=document.getElementById("editMessage");
+ message.className="message";
+ message.textContent="";
+
+ const mobile=document.getElementById("editMobile").value.trim();
+ const aadhaar=document.getElementById("editAadhaar").value.trim();
+
+ if(!/^[0-9]{10}$/.test(mobile)) {
+  message.className="message error";
+  message.textContent="Mobile number must contain exactly 10 digits.";
+  return;
+ }
+ if(aadhaar && !/^[0-9]{12}$/.test(aadhaar)) {
+  message.className="message error";
+  message.textContent="Aadhaar number must contain exactly 12 digits.";
+  return;
+ }
+
+ saveButton.disabled=true;
+ saveButton.textContent="Saving...";
+
+ try {
+  const body={
+   name:document.getElementById("editName").value.trim(),
+   fatherName:document.getElementById("editFatherName").value.trim(),
+   mobile,
+   aadhaarNumber:aadhaar,
+   dob:document.getElementById("editDob").value,
+   gender:document.getElementById("editGender").value,
+   course:document.getElementById("editCourse").value.trim(),
+   address:document.getElementById("editAddress").value.trim()
+  };
+
+  const imageTypes=["image/jpeg","image/png","image/webp"];
+  const documentTypes=[...imageTypes,"application/pdf"];
+
+  const photo=await readOptionalFile("editPhoto",imageTypes);
+  const signature=await readOptionalFile("editSignature",imageTypes);
+  const aadhaarDocument=await readOptionalFile("editAadhaarDocument",documentTypes);
+  const declarationDocument=await readOptionalFile("editDeclarationDocument",documentTypes);
+
+  if(photo!==undefined) body.photo=photo;
+  if(signature!==undefined) body.signature=signature;
+  if(aadhaarDocument!==undefined) body.aadhaarDocument=aadhaarDocument;
+  if(declarationDocument!==undefined) body.declarationDocument=declarationDocument;
+
+  const id=document.getElementById("editId").value;
+  await api("/api/admin/students/"+encodeURIComponent(id),{
+   method:"PUT",
+   body:JSON.stringify(body)
+  });
+
+  closeModal("editModal");
+  showMessage("Student information updated successfully.","success");
+  await loadStudents();
+
+ } catch(error) {
+  message.className="message error";
+  message.textContent=error.message;
+ } finally {
+  saveButton.disabled=false;
+  saveButton.textContent="Save Changes";
+ }
+});
+
+async function approveStudent(id) {
+ if(!confirm("Are you sure you want to approve this admission?")) return;
+
+ try {
+  const result=await api("/api/admin/students/"+encodeURIComponent(id)+"/approve",{
+   method:"POST",
+   body:JSON.stringify({})
+  });
+
+  const credentials=result.credentials || result.data?.credentials;
+
+  if(credentials) {
+   alert("Admission Approved\n\nUsername: "+(credentials.username||"")+
+    "\nPassword: "+(credentials.password||""));
+  } else {
+   alert(result.message || "Admission approved.");
+  }
+
+  showMessage("Admission approved successfully.","success");
+  await loadStudents();
+ } catch(error) {
+  showMessage(error.message,"error");
+ }
+}
+
+async function rejectStudent(id) {
+ const reason=prompt("Enter rejection reason:");
+ if(reason===null || !reason.trim()) return;
+
+ try {
+  await api("/api/admin/students/"+encodeURIComponent(id)+"/reject",{
+   method:"POST",
+   body:JSON.stringify({reason:reason.trim()})
+  });
+  showMessage("Admission rejected.","success");
+  await loadStudents();
+ } catch(error) {
+  showMessage(error.message,"error");
+ }
+}
+
+document.getElementById("search").addEventListener("input",renderStudents);
+document.getElementById("filter").addEventListener("change",renderStudents);
+
+loadStudents();
+</script>
+</body>
+</html>

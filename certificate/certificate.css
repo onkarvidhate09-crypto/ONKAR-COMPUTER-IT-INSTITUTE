@@ -1,0 +1,112 @@
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef2f7;color:#1e293b}.header{background:#92400e;color:white;text-align:center;padding:18px}.header h2{margin:0 0 5px}.container{padding:25px 15px;display:flex;justify-content:center}.certificate-card{width:100%;max-width:850px;background:white;padding:25px;border-radius:12px;box-shadow:0 5px 25px #0002}.certificate-card h1{text-align:center;color:#92400e}.certificate-card>p{text-align:center;color:#64748b}label{display:block;font-weight:bold;margin:12px 0 6px}input{width:100%;padding:12px;border:1px solid #bbb;border-radius:6px;font-size:15px}button{padding:12px 18px;margin-top:15px;background:#92400e;color:white;border:0;border-radius:6px;cursor:pointer;font-weight:bold}#verifyBtn{width:100%}#message{font-weight:bold;text-align:center;margin-top:12px}.result{margin-top:25px;padding:25px;border:7px double #b7791f;background:#fffdf5;border-radius:5px}.result h2{text-align:center;font-size:25px;color:#78350f;margin:0 0 8px}.result h3{text-align:center;letter-spacing:2px;color:#92400e;margin:0 0 25px}.certificate-layout{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:start}.certificate-details p{padding:8px 0;border-bottom:1px solid #eadfc7;margin:0;line-height:1.5}.student-photo{width:105px;height:125px;object-fit:cover;border:2px solid #b7791f;margin-bottom:12px}.certificate-qr{text-align:center;border-left:1px solid #d6c49b;padding-left:15px}.certificate-qr img{width:165px;height:165px;object-fit:contain}.certificate-qr p{font-size:12px;font-weight:bold}.stamp-space{height:85px;border:1px dashed #9ca3af;margin-top:35px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#777}.signature-wrap{margin-top:15px}.student-signature{max-width:130px;max-height:55px;object-fit:contain;display:block}.certificate-footer{text-align:center;margin-top:25px;padding-top:12px;border-top:1px solid #b7791f;font-weight:bold;color:#78350f}.print-button{display:block;margin:20px auto 0;background:#166534}@media(max-width:600px){.certificate-layout{grid-template-columns:1fr}.certificate-qr{border-left:0;border-top:1px solid #d6c49b;padding:15px 0 0}.certificate-card{padding:15px}.result{padding:12px}}@media print{@page{size:A4 landscape;margin:10mm}body{background:white}.header,.certificate-card>h1,.certificate-card>p,#certificateForm,#message,.home-link,footer,.print-button{display:none!important}.container{padding:0;display:block}.certificate-card{max-width:none;padding:0;box-shadow:none}.result{display:block!important;margin:0;border:7px double #b7791f;min-height:175mm;padding:18mm}.certificate-layout{grid-template-columns:minmax(0,1fr) 210px}.certificate-qr{border-left:1px solid #d6c49b;border-top:0;padding-left:15px}.certificate-qr img{width:150px;height:150px}}
+/* Student photo with signature below */
+.student-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.student-identity .student-photo {
+  width: 95px;
+  height: 115px;
+  object-fit: cover;
+  margin: 0;
+}
+.student-identity .signature-wrap {
+  margin-top: 2px;
+}
+.student-identity .student-signature {
+  max-width: 110px;
+  max-height: 38px;
+  object-fit: contain;
+}
+
+/* Single-page A4 portrait certificate */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 7mm;
+  }
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .header, .certificate-card > h1, .certificate-card > p,
+  #certificateForm, #message, .home-link, footer, .print-button {
+    display: none !important;
+  }
+  .container {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .certificate-card {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  .result {
+    display: block !important;
+    width: 100% !important;
+    height: 280mm !important;
+    min-height: 0 !important;
+    max-height: 280mm !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 9mm !important;
+    border: 5px double #b7791f !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .result h2 {
+    font-size: 21px !important;
+    margin-bottom: 6px !important;
+  }
+  .result h3 {
+    font-size: 15px !important;
+    margin: 0 0 14px !important;
+  }
+  .certificate-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 125px !important;
+    gap: 10px !important;
+  }
+  .certificate-details p {
+    padding: 5px 0 !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+  .student-identity .student-photo {
+    width: 82px !important;
+    height: 98px !important;
+  }
+  .student-identity .student-signature {
+    max-width: 95px !important;
+    max-height: 32px !important;
+  }
+  .certificate-qr {
+    border-left: 1px solid #d6c49b !important;
+    border-top: 0 !important;
+    padding-left: 8px !important;
+  }
+  .certificate-qr img {
+    width: 105px !important;
+    height: 105px !important;
+  }
+  .stamp-space {
+    height: 55px !important;
+    margin-top: 12px !important;
+  }
+  .certificate-footer {
+    margin-top: 12px !important;
+    padding-top: 7px !important;
+    font-size: 12px !important;
+  }
+}

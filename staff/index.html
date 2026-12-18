@@ -1,0 +1,1153 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Login | ONKAR COMPUTER IT INSTITUTE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #123c69;
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
+
+header h2 {
+    margin: 0 0 6px;
+}
+
+header p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.container {
+    width: 95%;
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    margin-bottom: 20px;
+}
+
+h3 {
+    margin-top: 0;
+    color: #123c69;
+}
+
+input, select, textarea, button {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input[type="file"] {
+    background: #f8fafc;
+}
+
+button {
+    background: #123c69;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+.nav-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.nav-buttons button {
+    margin: 0;
+}
+
+.logout {
+    background: #dc2626;
+}
+
+.secondary {
+    background: #475569;
+}
+
+.success {
+    color: #15803d;
+}
+
+.error {
+    color: #dc2626;
+}
+
+.message {
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: #eff6ff;
+    padding: 18px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 25px;
+    color: #123c69;
+    margin-top: 8px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 15px;
+}
+
+.form-grid .full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 11px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #eaf1f8;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+small {
+    color: #64748b;
+}
+
+@media(max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid .full {
+        grid-column: auto;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+
+/* ONKAR STAFF ID CARD */
+.id-card-stage {
+    width: 100%;
+    max-width: 520px;
+    margin: 22px auto;
+    perspective: 1200px;
+}
+
+.id-card-flipper {
+    position: relative;
+    width: 100%;
+    min-height: 330px;
+    transform-style: preserve-3d;
+    transition: transform .75s ease;
+}
+
+.id-card-flipper.flipped {
+    transform: rotateY(180deg);
+}
+
+.id-card-face {
+    width: 100%;
+    min-height: 330px;
+    border-radius: 18px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .20);
+    border: 2px solid #d7e5f5;
+    background: #fff;
+    color: #172033;
+}
+
+.id-card-front {
+    position: relative;
+}
+
+.id-card-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    background: linear-gradient(145deg, #ffffff, #eaf3ff);
+}
+
+.id-card-heading {
+    background: linear-gradient(120deg, #092b55, #1261a0);
+    color: #fff;
+    text-align: center;
+    padding: 17px 12px;
+}
+
+.id-card-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.id-card-logo {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #07549a;
+    font-size: 27px;
+    font-weight: 900;
+    border: 2px solid #c7e5ff;
+}
+
+.id-card-heading h2 {
+    color: #fff;
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: .5px;
+}
+
+.id-card-heading p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.id-card-content {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 22px 20px;
+}
+
+.id-card-content img {
+    width: 112px;
+    height: 132px;
+    object-fit: cover;
+    border: 3px solid #1261a0;
+    border-radius: 10px;
+    background: #e2e8f0;
+}
+
+.id-card-details {
+    min-width: 0;
+}
+
+.id-card-details h2 {
+    color: #103f70;
+    font-size: 19px;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.id-card-details p {
+    margin: 8px 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.id-card-footer {
+    background: #eaf3ff;
+    text-align: center;
+    padding: 11px;
+    font-weight: bold;
+    color: #123c69;
+    font-size: 12px;
+}
+
+.id-card-back-heading {
+    padding: 15px;
+    background: linear-gradient(120deg, #092b55, #1261a0);
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.id-card-back-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 12px;
+    padding: 22px 18px;
+}
+
+.id-card-qr {
+    width: 138px;
+    height: 138px;
+    min-width: 138px;
+    background: #fff;
+    padding: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.id-card-qr img {
+    max-width: 128px;
+    max-height: 128px;
+}
+
+.id-card-back-info {
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.id-card-back-info strong {
+    color: #103f70;
+}
+
+.id-card-back-footer {
+    text-align: center;
+    border-top: 1px dashed #94a3b8;
+    margin: 0 15px;
+    padding: 10px;
+    color: #334155;
+    font-size: 11px;
+}
+
+.id-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px auto;
+}
+
+.id-card-actions button {
+    min-width: 125px;
+}
+
+@media(max-width: 480px) {
+    .id-card-content {
+        gap: 10px;
+        padding: 15px 12px;
+    }
+
+    .id-card-content img {
+        width: 92px;
+        height: 115px;
+    }
+
+    .id-card-details h2 {
+        font-size: 16px;
+    }
+
+    .id-card-details p {
+        font-size: 11px;
+    }
+
+    .id-card-heading h2 {
+        font-size: 15px;
+    }
+
+    .id-card-back-content {
+        gap: 8px;
+        padding: 15px 10px;
+    }
+
+    .id-card-qr {
+        width: 115px;
+        height: 115px;
+        min-width: 115px;
+    }
+
+    .id-card-qr img {
+        max-width: 105px;
+        max-height: 105px;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #idCard, #idCard * {
+        visibility: visible !important;
+    }
+
+    #idCard {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+    }
+
+    #idCard .panel > h3,
+    .id-card-actions,
+    #idCard > .panel > button {
+        display: none !important;
+    }
+
+    .id-card-stage {
+        width: 90mm;
+        max-width: 90mm;
+        margin: 0;
+        perspective: none;
+    }
+
+    .id-card-flipper {
+        transform: none !important;
+        transition: none !important;
+        display: flex;
+        flex-direction: column;
+        gap: 8mm;
+        min-height: 0;
+    }
+
+    .id-card-face {
+        position: relative !important;
+        inset: auto !important;
+        transform: none !important;
+        width: 90mm;
+        min-height: 54mm;
+        height: 54mm;
+        box-shadow: none;
+        border: 1px solid #64748b;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .id-card-content {
+        padding: 4mm;
+        gap: 4mm;
+    }
+
+    .id-card-content img {
+        width: 25mm;
+        height: 31mm;
+    }
+
+    .id-card-heading {
+        padding: 3mm;
+    }
+
+    .id-card-heading h2 {
+        font-size: 12pt;
+    }
+
+    .id-card-details h2 {
+        font-size: 11pt;
+    }
+
+    .id-card-details p {
+        font-size: 8pt;
+        margin: 2mm 0;
+    }
+
+    .id-card-footer {
+        padding: 2mm;
+        font-size: 8pt;
+    }
+
+    .id-card-back-content {
+        padding: 3mm;
+    }
+
+    .id-card-qr {
+        width: 28mm;
+        height: 28mm;
+        min-width: 28mm;
+    }
+
+    .id-card-qr img {
+        max-width: 26mm;
+        max-height: 26mm;
+    }
+}
+/* GOLDEN_STAFF_CARD_V1 */
+
+.id-card-face {
+    background: linear-gradient(135deg,
+        #fff2bd 0%,
+        #e6c15c 18%,
+        #c89525 38%,
+        #ffe9a0 58%,
+        #d5a43a 78%,
+        #fff0b5 100%) !important;
+    border: 4px solid #986b12 !important;
+    border-radius: 17px !important;
+    color: #392707 !important;
+    box-shadow: inset 0 0 0 2px #fff5cf,
+                0 8px 24px rgba(75,48,5,.3) !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+.id-card-heading {
+    background: linear-gradient(110deg,
+        #9b7018, #f8df8a, #c18b20, #f4d778) !important;
+    border-bottom: 3px solid #fff1b8 !important;
+    color: #382707 !important;
+}
+
+.id-card-heading h2 {
+    color: #382707 !important;
+    font-weight: 900 !important;
+}
+
+.id-card-heading p {
+    color: #4a3309 !important;
+    font-weight: 800 !important;
+}
+
+.id-card-logo {
+    background: linear-gradient(135deg,#fff2bd,#bd871b) !important;
+    color: #563907 !important;
+    border: 2px solid #fff3c5 !important;
+}
+
+.id-card-content {
+    background: transparent !important;
+}
+
+.id-card-content img {
+    border: 4px solid #fff1b8 !important;
+    outline: 2px solid #986b12 !important;
+    box-shadow: 0 4px 12px rgba(75,48,5,.25) !important;
+}
+
+.id-card-details h2 {
+    color: #573907 !important;
+    font-weight: 900 !important;
+    border-bottom: 2px solid #b88a2c !important;
+    padding-bottom: 6px !important;
+}
+
+.id-card-details p {
+    color: #392707 !important;
+    font-weight: 700 !important;
+}
+
+.id-card-details strong {
+    color: #74500d !important;
+}
+
+.id-card-footer {
+    background: linear-gradient(90deg,
+        #9b7018, #f8df8a, #c18b20) !important;
+    color: #382707 !important;
+    border-top: 2px solid #fff0b8 !important;
+    font-weight: 900 !important;
+}
+
+/* BACK SIDE: QR CODE ONLY */
+.id-card-back {
+    background: linear-gradient(135deg,
+        #fff2bd 0%,
+        #e6c15c 18%,
+        #c89525 38%,
+        #ffe9a0 58%,
+        #d5a43a 78%,
+        #fff0b5 100%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.id-card-back-heading,
+.id-card-back-info,
+.id-card-back-footer {
+    display: none !important;
+}
+
+.id-card-back-content {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px !important;
+    background: transparent !important;
+}
+
+.id-card-qr {
+    width: 158px !important;
+    height: 158px !important;
+    min-width: 158px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px !important;
+    background: #fff !important;
+    border: 5px solid #986b12 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 14px rgba(75,48,5,.3) !important;
+}
+
+.id-card-qr img,
+.id-card-qr canvas {
+    max-width: 128px !important;
+    max-height: 128px !important;
+}
+
+@media print {
+    .id-card-face,
+    .id-card-back {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .id-card-back-heading,
+    .id-card-back-info,
+    .id-card-back-footer {
+        display: none !important;
+    }
+
+    .id-card-back-content {
+        justify-content: center !important;
+        align-items: center !important;
+    }
+}
+
+/* END GOLDEN_STAFF_CARD_V1 */
+
+
+/* GOLDEN_STAFF_PRINT_TWO_PAGES_V1 */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    html, body {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    #idCard {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    #idCard .id-card-stage {
+        display: block !important;
+        width: 90mm !important;
+        max-width: 90mm !important;
+        height: auto !important;
+        perspective: none !important;
+        overflow: visible !important;
+    }
+
+    #idCard .id-card-flipper {
+        display: block !important;
+        position: static !important;
+        width: 90mm !important;
+        height: auto !important;
+        transform: none !important;
+        transform-style: flat !important;
+    }
+
+    #idCard .id-card-face {
+        display: flex !important;
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        width: 90mm !important;
+        height: 55mm !important;
+        min-height: 55mm !important;
+        max-height: 55mm !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+        transform: none !important;
+        backface-visibility: visible !important;
+        visibility: visible !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    #idCard #staffIDCard {
+        break-after: page !important;
+        page-break-after: always !important;
+    }
+
+    #idCard #staffIDCardBack {
+        break-before: page !important;
+        page-break-before: always !important;
+        margin-top: 0 !important;
+    }
+
+    #idCard .id-card-back-heading,
+    #idCard .id-card-back-info,
+    #idCard .id-card-back-footer {
+        display: none !important;
+    }
+
+    #idCard .id-card-back-content {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    #idCard .id-card-qr {
+        margin: auto !important;
+    }
+
+    #idCard .id-card-actions,
+    #idCard h3 {
+        display: none !important;
+    }
+}
+
+/* END GOLDEN_STAFF_PRINT_TWO_PAGES_V1 */
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>ONKAR COMPUTER IT INSTITUTE</h2>
+    <p>STAFF LOGIN PORTAL</p>
+    <p>Khokar Fata</p>
+</header>
+
+<div class="container">
+
+    <!-- STAFF LOGIN -->
+    <section id="login" class="section active">
+        <div class="panel">
+            <h3>Staff Login</h3>
+
+            <form id="loginForm">
+                <label>Username</label>
+                <input type="text" id="username" required autocomplete="username">
+
+                <label>Password</label>
+                <input type="password" id="password" required autocomplete="current-password">
+
+                <button type="submit">Login</button>
+            </form>
+
+            <div id="loginMessage" class="message"></div>
+        </div>
+    </section>
+
+    <!-- STAFF DASHBOARD -->
+    <section id="dashboard" class="section">
+        <div class="panel">
+            <h3>Staff Dashboard</h3>
+            <p>Welcome, <strong id="staffName">Staff</strong></p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    Total Students
+                    <strong id="totalStudents">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    Pending Admissions
+                    <strong id="pendingStudents">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    Approved Students
+                    <strong id="approvedStudents">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    Attendance Records
+                    <strong id="attendanceRecords">0</strong>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button type="button" onclick="showPage('admission')">
+                    + New Student Admission
+                </button>
+
+                <button type="button" onclick="showPage('students')">
+                    My Students
+                </button>
+
+                <button type="button" onclick="showPage('attendance')">
+                    Daily Attendance
+                </button>
+                <button type="button" onclick="showPage('idCard')">
+                    My ID Card
+                </button>
+
+                <button type="button" class="logout" onclick="logout()">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STAFF ID CARD -->
+    <section id="idCard" class="section">
+        <div class="panel">
+            <h3>My Staff Identity Card</h3>
+
+            <div class="id-card-stage">
+                <div class="id-card-flipper" id="idCardFlipper">
+
+                    <!-- FRONT SIDE -->
+                    <div class="id-card-face id-card-front" id="staffIDCard">
+                        <div class="id-card-heading">
+                            <div class="id-card-brand">
+                                <div class="id-card-logo">O</div>
+                                <div>
+                                    <h2>ONKAR COMPUTER IT INSTITUTE</h2>
+                                    <p>STAFF IDENTITY CARD</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="id-card-content">
+                            <img id="idCardPhoto" alt="Staff Photo">
+                            <div class="id-card-details">
+                                <h2 id="idCardName">Staff Name</h2>
+                                <p><strong>Staff ID:</strong> <span id="idCardStaffId"></span></p>
+                                <p><strong>Mobile:</strong> <span id="idCardMobile"></span></p>
+                                <p><strong>Joining:</strong> <span id="idCardJoining"></span></p>
+                            </div>
+                        </div>
+
+                        <div class="id-card-footer">
+                            ONKAR COMPUTER IT INSTITUTE | KHOKAR FATA
+                        </div>
+                    </div>
+
+                    <!-- BACK SIDE -->
+                    <div class="id-card-face id-card-back" id="staffIDCardBack">
+                        <div class="id-card-back-heading">
+                            ONKAR COMPUTER IT INSTITUTE
+                            <div style="font-size:10px;font-weight:normal;margin-top:4px;">
+                                STAFF VERIFICATION
+                            </div>
+                        </div>
+
+                        <div class="id-card-back-content">
+                            <div class="id-card-qr" id="idCardQr">
+                                <span style="font-size:10px;">Loading QR...</span>
+                            </div>
+
+                            <div class="id-card-back-info">
+                                <div><strong>Staff ID</strong></div>
+                                <div id="idCardBackStaffId">-</div>
+                                <div><strong>Name</strong></div>
+                                <div id="idCardBackName">-</div>
+                                <div style="margin-top:8px;">
+                                    <strong>Institute</strong>
+                                </div>
+                                <div>ONKAR COMPUTER IT INSTITUTE</div>
+                            </div>
+                        </div>
+
+                        <div class="id-card-back-footer">
+                            This card is the property of ONKAR COMPUTER IT INSTITUTE.
+                            If found, please return it to the institute.
+                            <br>KHOKAR FATA
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="id-card-actions">
+                <button type="button" onclick="flipStaffIDCard()">Flip Card</button>
+                <button type="button" onclick="window.print()">Print Both Sides</button>
+                <button type="button" onclick="showPage('dashboard')">Back to Dashboard</button>
+            </div>
+        </div>
+    </section>
+    <!-- NEW STUDENT ADMISSION -->
+    <section id="admission" class="section">
+        <div class="panel">
+
+            <h3>New Student Admission</h3>
+
+            <form id="admissionForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Student Name *</label>
+                        <input type="text" id="name" required maxlength="100">
+                    </div>
+
+                    <div>
+                        <label>Father Name *</label>
+                        <input type="text" id="fatherName" required maxlength="100">
+                    </div>
+
+                    <div>
+                        <label>Mobile Number *</label>
+                        <input type="tel" id="mobile" required maxlength="10"
+                               pattern="[0-9]{10}" inputmode="numeric">
+                    </div>
+
+                    <div>
+                        <label>Aadhaar Card Number *</label>
+                        <input type="text" id="aadhaarNumber" required
+                               maxlength="12" minlength="12"
+                               pattern="[0-9]{12}" inputmode="numeric">
+                    </div>
+
+                    <div>
+                        <label>Date of Birth *</label>
+                        <input type="date" id="dob" required>
+                    </div>
+
+                    <div>
+                        <label>Gender</label>
+                        <select id="gender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Course *</label>
+                        <select id="course" required>
+                            <option value="">Select Course</option>
+                            <option value="Basic Computer Course">Basic Computer Course</option>
+                            <option value="Basic+ Computer Course">Basic+ Computer Course</option>
+                            <option value="Basic++ Computer Course">Basic++ Computer Course</option>
+                            <option value="MS-CIT">MS-CIT</option>
+                            <option value="Advance Computer Course">Advance Computer Course</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Address</label>
+                        <textarea id="address" rows="2" maxlength="300"></textarea>
+                    </div>
+
+                    <div class="full">
+                        <hr>
+                        <h3>Student Documents Upload</h3>
+                        <small>à¤•à¥ƒà¤ªà¤¯à¤¾ à¤¯à¥‹à¤—à¥à¤¯ à¤•à¤¾à¤—à¤¦à¤ªà¤¤à¥à¤°à¥‡ à¤…à¤ªà¤²à¥‹à¤¡ à¤•à¤°à¤¾.</small>
+                    </div>
+
+                    <div>
+                        <label>Student Photo *</label>
+                        <input type="file" id="photoFile"
+                               accept="image/*" required>
+                    </div>
+
+                    <div>
+                        <label>Student Signature *</label>
+                        <input type="file" id="signatureFile"
+                               accept="image/*" required>
+                    </div>
+
+                    <div>
+                        <label>Aadhaar Card *</label>
+                        <input type="file" id="aadhaarFile"
+                               accept="image/*,.pdf" required>
+                    </div>
+
+                    <div>
+                        <label>Declaration / Consent Letter *</label>
+                        <input type="file" id="declarationFile"
+                               accept="image/*,.pdf" required>
+                    </div>
+
+                </div>
+
+                <div id="admissionMessage" class="message"></div>
+
+                <button type="submit">Submit Admission</button>
+            <button type="button" class="secondary"
+                        onclick="showPage('dashboard')">
+                    Back to Dashboard
+                </button>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- MY STUDENTS -->
+    <section id="students" class="section">
+        <div class="panel">
+
+            <h3>My Students</h3>
+            <p>à¤¤à¥à¤®à¥à¤¹à¥€ à¤ªà¥à¤°à¤µà¥‡à¤¶ à¤¦à¤¿à¤²à¥‡à¤²à¥‡ à¤µà¤¿à¤¦à¥à¤¯à¤¾à¤°à¥à¤¥à¥€ à¤¯à¥‡à¤¥à¥‡ à¤¦à¤¿à¤¸à¤¤à¥€à¤².</p>
+
+            <button type="button" onclick="loadStudents()">
+                Refresh Students
+            </button>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Father Name</th>
+                            <th>Mobile</th>
+                            <th>Course</th>
+                            <th>Status</th>
+                            <th>Date of Birth</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentRows">
+                        <tr>
+                            <td colspan="6">No students loaded.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <button type="button" class="secondary"
+                    onclick="showPage('dashboard')">
+                Back to Dashboard
+            </button>
+
+        </div>
+    </section>
+
+    <!-- DAILY ATTENDANCE -->
+    <section id="attendance" class="section">
+        <div class="panel">
+
+            <h3>Daily Student Attendance</h3>
+
+            <label>Select Date</label>
+            <input type="date" id="attendanceDate">
+
+            <button type="button" onclick="loadAttendance()">
+                Load Attendance
+            </button>
+
+            <div class="stats">
+                <div class="stat-card">
+                    Present
+                    <strong id="presentCount">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    Absent
+                    <strong id="absentCount">0</strong>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Mobile</th>
+                            <th>Attendance Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceRows">
+                        <tr>
+                            <td colspan="4">Select date and load attendance.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="dayCloseMessage" style="margin:15px 0;font-weight:bold;"></div>
+            <button type="button" id="dayCloseBtn" onclick="closeStaffDay()">Day Close</button>
+            <button type="button" class="secondary"
+                    onclick="showPage('dashboard')">
+                Back to Dashboard
+            </button>
+
+        </div>
+    </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="staff.js?v=20261213-idcard"></script>
+
+</body>
+</html>

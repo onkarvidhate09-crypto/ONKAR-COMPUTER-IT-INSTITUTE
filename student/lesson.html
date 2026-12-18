@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Study Lesson</title>
+<style>
+body{margin:0;font-family:Arial;background:#f1f4f9;color:#222}
+header{background:#173f78;color:white;padding:18px}
+main{max-width:950px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:12px;box-shadow:0 3px 12px #0001}
+button,.btn{padding:11px 17px;border:0;border-radius:6px;background:#174b91;color:white;cursor:pointer;text-decoration:none;display:inline-block;margin:5px 5px 5px 0}
+.green{background:#218b55}
+.red{background:#b52c2c}
+iframe{width:100%;height:650px;border:1px solid #ddd;border-radius:8px}
+#message{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>
+<strong>ONKAR COMPUTER IT INSTITUTE</strong>
+<button class="red" style="float:right" onclick="logout()">Logout</button>
+</header>
+<main>
+<div class="card">
+<h2 id="title">Loading Lesson...</h2>
+<p id="status">Please wait...</p>
+<div id="message"></div>
+</div>
+
+<div class="card">
+<h3>Daily Study PDF</h3>
+<div id="pdfMessage">Loading PDF...</div>
+<iframe id="pdfViewer" style="display:none"></iframe>
+<br>
+<a id="downloadBtn" class="btn" style="display:none" download>Download PDF</a>
+</div>
+
+<div class="card">
+<h3>Lesson Progress</h3>
+<button id="completeBtn" class="green" style="display:none" onclick="completeLesson()">Complete Lesson</button>
+</div>
+
+<button onclick="history.back()">Back to Dashboard</button>
+</main>
+
+<script>
+const params = new URLSearchParams(location.search);
+const lessonId = params.get("id");
+let lesson = null;
+let pdfUrl = null;
+
+async function loadLesson(){
+ try{
+  if(!lessonId) throw new Error("Lesson ID missing.");
+
+  const response = await fetch("/api/student/lessons/"+encodeURIComponent(lessonId));
+  const data = await response.json();
+
+  if(response.status===401){
+   location.href="/student/";
+   return;
+  }
+
+  if(!response.ok || !data.success){
+   throw new Error(data.message || "Unable to load lesson.");
+  }
+
+  lesson = data.lesson;
+
+  document.getElementById("title").textContent =
+   "Day "+lesson.day+": "+lesson.title;
+
+  document.getElementById("status").textContent =
+   lesson.completed ? "Lesson Completed" : "Lesson Available";
+
+  if(!lesson.completed){
+   document.getElementById("completeBtn").style.display="inline-block";
+  }
+
+  await loadPDF();
+
+ }catch(error){
+  document.getElementById("message").textContent=error.message;
+  document.getElementById("pdfMessage").textContent="PDF could not be loaded.";
+ }
+}
+
+async function loadPDF(){
+ try{
+  const response = await fetch("/api/student/lessons/"+encodeURIComponent(lessonId)+"/pdf");
+
+  if(response.status===401){
+   location.href="/student/";
+   return;
+  }
+
+  if(!response.ok){
+   let error = {};
+   try{error=await response.json()}catch(e){}
+   throw new Error(error.message || "PDF not uploaded yet.");
+  }
+
+  const blob = await response.blob();
+  pdfUrl = URL.createObjectURL(blob);
+
+  document.getElementById("pdfViewer").src=pdfUrl;
+  document.getElementById("pdfViewer").style.display="block";
+
+  const download=document.getElementById("downloadBtn");
+  download.href=pdfUrl;
+  download.download="Day-"+lesson.day+"-Study.pdf";
+  download.style.display="inline-block";
+
+  document.getElementById("pdfMessage").textContent="PDF loaded successfully.";
+
+ }catch(error){
+  document.getElementById("pdfMessage").textContent=error.message;
+ }
+}
+
+async function completeLesson(){
+ try{
+  const response=await fetch("/api/student/lessons/"+encodeURIComponent(lessonId)+"/complete",{
+   method:"POST"
+  });
+
+  const data=await response.json();
+
+  if(!response.ok || !data.success){
+   throw new Error(data.message || "Unable to complete lesson.");
+  }
+
+  alert("Lesson completed successfully!");
+  location.href="/student/dashboard.html";
+
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+async function logout(){
+ await fetch("/api/logout",{method:"POST"});
+ location.href="/student/";
+}
+
+loadLesson();
+</script>
+</body>
+</html>

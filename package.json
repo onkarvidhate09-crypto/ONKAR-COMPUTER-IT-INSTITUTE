@@ -1,0 +1,17 @@
+{
+  "name": "onkar-online-computer-course",
+  "version": "1.0.0",
+  "description": "ONKAR ONLINE SERVICES Computer Course Learning System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.22.3",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "qrcode": "^1.5.4"
+  }
+}

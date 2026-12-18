@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Examination | ONKAR COMPUTER IT INSTITUTE</title>
+<link rel="stylesheet" href="exam.css">
+<style>
+.exam-main{max-width:950px;margin:30px auto;padding:0 16px}
+.exam-panel{background:#fff;padding:26px;border-radius:14px;box-shadow:0 5px 20px #0001;margin-bottom:20px}
+.exam-info{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.exam-info div{background:#eff6ff;padding:16px;border-radius:9px;flex:1;min-width:130px}
+.exam-info strong,.exam-info span{display:block}
+.exam-info strong{font-size:23px;color:#2563eb}
+.exam-info span{font-size:12px;margin-top:5px;color:#64748b}
+.exam-message{padding:13px;margin:16px 0;border-radius:8px;background:#eff6ff;color:#1e40af;white-space:pre-wrap}
+.exam-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.timer{background:#fee2e2;color:#dc2626;padding:12px 18px;border-radius:9px;font-size:21px;font-weight:bold}
+.exam-progress{height:8px;background:#e2e8f0;border-radius:20px;margin:20px 0;overflow:hidden}
+.exam-progress div{height:100%;width:0;background:#2563eb;transition:width .2s}
+.question-card{padding:20px 0}
+.question-number{color:#2563eb;font-size:13px;font-weight:bold}
+.question-card h2{font-size:20px;line-height:1.5}
+#optionsContainer{display:grid;gap:12px;margin:20px 0}
+.option{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid #cbd5e1;border-radius:9px;cursor:pointer}
+.option.selected{border:2px solid #2563eb;background:#dbeafe}
+.option input{width:18px;height:18px;accent-color:#2563eb}
+.exam-actions{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:20px 0}
+.exam-actions button,.start-btn,.next-btn,.submit-btn,.secondary-btn{padding:12px 20px;border:0;border-radius:8px;cursor:pointer;font-weight:bold}
+.start-btn,.next-btn{background:#2563eb;color:white}
+.secondary-btn{background:#e2e8f0;color:#334155}
+.submit-btn{background:#16a34a;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+#questionPalette{display:flex;gap:8px;flex-wrap:wrap}
+.palette-btn{width:38px;height:38px;border:0;border-radius:7px;background:#e2e8f0;cursor:pointer}
+.palette-btn.answered{background:#16a34a;color:white}
+.palette-btn.current{outline:3px solid #93c5fd}
+.file-card{border:1px solid #dbe3ee;border-radius:10px;padding:17px;margin:14px 0}
+.file-card h3{margin:0 0 8px;color:#123b70}
+.file-card p{font-size:13px;color:#64748b;overflow-wrap:anywhere}
+.file-card input{display:block;width:100%;margin:12px 0}
+.file-card a{color:#2563eb;font-weight:bold}
+.file-status{font-size:13px;color:#15803d;font-weight:bold}
+.status-panel{text-align:center;padding:30px}
+.status-panel h1{color:#123b70}
+.exam-footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
+@media(max-width:600px){.exam-panel{padding:17px}.exam-main{margin:18px auto}.question-card h2{font-size:17px}.timer{font-size:17px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="exam-container">
+<header class="exam-header">
+  <div class="exam-brand">
+    <div class="brand-icon">O</div>
+    <div><h2>ONKAR COMPUTER</h2><small>IT INSTITUTE</small></div>
+  </div>
+  <a href="/student/dashboard.html" class="back-btn">Back</a>
+</header>
+
+<main class="exam-main">
+
+<section id="examIntro" class="exam-panel">
+  <h1>Course Examination</h1>
+  <p id="courseName">Loading your course...</p>
+  <div id="examMessage" class="exam-message">Checking exam eligibility...</div>
+  <div class="exam-info">
+    <div><strong id="totalQuestions">--</strong><span>MCQ Questions</span></div>
+    <div><strong>20:00</strong><span>MCQ Time</span></div>
+    <div><strong>40 + 60</strong><span>MCQ + Practical Marks</span></div>
+  </div>
+  <div class="instructions">
+    <h3>Examination Instructions</h3>
+    <ul>
+      <li>MCQ examination duration is 20 minutes.</li>
+      <li>All MCQ answers must be submitted before starting Practical.</li>
+      <li>Practical examination duration is 40 minutes.</li>
+      <li>Download Admin instructions and upload your completed files.</li>
+      <li>After Complete Exam, answers and uploaded files cannot be changed.</li>
+    </ul>
+  </div>
+  <div id="introInstructionFiles" class="intro-instruction-files"></div>
+  <button id="startExam" class="start-btn" disabled>Start Examination</button>
+</section>
+
+<section id="mcqWorkspace" class="exam-panel" hidden>
+  <div class="exam-top">
+    <div>
+      <h2 id="examCourseHeading">MCQ Examination</h2>
+      <p id="questionCounter">Question</p>
+      <p id="saveStatus">Answers are saved automatically.</p>
+    </div>
+    <div class="timer" id="mcqTimer">20:00</div>
+  </div>
+  <div class="exam-progress"><div id="examProgressBar"></div></div>
+  <div class="question-card">
+    <div class="question-number" id="questionNumber"></div>
+    <h2 id="questionText"></h2>
+    <div id="optionsContainer"></div>
+  </div>
+  <div class="exam-actions">
+    <button id="previousBtn" class="secondary-btn" disabled>Previous</button>
+    <button id="nextBtn" class="next-btn">Next</button>
+  </div>
+  <div class="question-palette">
+    <h3>Question Navigation</h3>
+    <div id="questionPalette"></div>
+  </div>
+  <div class="exam-actions">
+    <span id="answeredCount">0 answered</span>
+    <button id="submitMCQBtn" class="submit-btn">Submit MCQ & Start Practical</button>
+  </div>
+</section>
+
+<section id="practicalWorkspace" class="exam-panel" hidden>
+  <div class="exam-top">
+    <div>
+      <h2>Practical Examination</h2>
+      <p id="practicalCourse"></p>
+      <p>Download the Admin instruction file and upload your completed work in the same category.</p>
+    </div>
+    <div class="timer" id="practicalTimer">40:00</div>
+  </div>
+  <div class="exam-info">
+    <div><strong id="mcqMarksDisplay">-- / 40</strong><span>MCQ Marks</span></div>
+    <div><strong>60</strong><span>Practical Maximum Marks</span></div>
+  </div>
+  <div id="practicalMessage" class="exam-message"></div>
+  <div id="practicalFiles"></div>
+  <div class="exam-actions">
+    <span id="uploadProgress">Upload all assigned files.</span>
+    <button id="completeExamBtn" class="submit-btn" disabled>Complete Exam</button>
+  </div>
+</section>
+
+<section id="resultSection" class="exam-panel status-panel" hidden>
+  <h1 id="resultTitle">Examination Submitted</h1>
+  <p id="resultMessage"></p>
+  <div class="exam-info">
+    <div><strong id="obtainedMarks">-- / 40</strong><span>MCQ Marks</span></div>
+    <div><strong>60</strong><span>Practical Marks Pending</span></div>
+  </div>
+  <div class="exam-message" id="resultStatus">PENDING ADMIN REVIEW</div>
+  <a href="/student/dashboard.html" class="back-btn">Back to Dashboard</a>
+</section>
+
+</main>
+<footer class="exam-footer">Â© 2026 ONKAR COMPUTER IT INSTITUTE. All Rights Reserved.</footer>
+</div>
+<script src="exam.js?v=20261216-two-phase-v3"></script>
+</body>
+</html>

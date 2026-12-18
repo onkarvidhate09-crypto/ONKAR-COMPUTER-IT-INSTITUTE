@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Dashboard | ONKAR COMPUTER IT INSTITUTE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f4f9;color:#222}
+header{background:#173f78;color:white;padding:18px}
+header strong{letter-spacing:.4px}
+main{max-width:950px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;margin:15px 0;border-radius:12px;box-shadow:0 3px 12px #0001}
+.progress{height:12px;background:#ddd;border-radius:20px;overflow:hidden}
+#bar{height:100%;background:#218b55;width:0}
+.lesson{padding:15px;border:1px solid #ddd;border-radius:8px;margin:10px 0;background:#fff}
+button{padding:10px 16px;border:0;border-radius:6px;background:#174b91;color:white;cursor:pointer;font-weight:600}
+button:disabled{background:#999;cursor:not-allowed}
+.logout{float:right;background:#b52c2c}
+.cert-card{border:1px solid #d8e2ef;border-left:5px solid #174b91}
+.cert-heading{display:flex;align-items:center;gap:12px}
+.cert-icon{width:48px;height:48px;border-radius:12px;background:#eaf1fb;color:#174b91;display:flex;align-items:center;justify-content:center;font-size:25px}
+.cert-title{margin:0;color:#173f78}
+.cert-subtitle{margin:6px 0;color:#687386;font-size:14px}
+.cert-status{display:inline-block;background:#e8f6ed;color:#18733b;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.cert-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.cert-actions button{min-width:115px}
+.btn-light{background:#eaf1fb;color:#174b91}
+#certificateMessage{color:#687386;margin:15px 0 0}
+#certificateDetails{margin-top:15px;padding:13px;background:#f7f9fc;border-radius:8px;line-height:1.8}
+#certificateModal{display:none;position:fixed;inset:0;background:#0009;z-index:99;padding:20px;overflow:auto}
+.modal-box{background:white;max-width:850px;margin:20px auto;padding:20px;border-radius:12px}
+.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.certificate-paper{border:8px double #173f78;padding:35px;text-align:center;min-height:480px;color:#222;background:#fff}
+.certificate-paper h1{color:#173f78;letter-spacing:2px}
+.certificate-paper h2{margin:10px 0}
+.certificate-paper .cert-name{font-size:28px;font-weight:bold;color:#173f78;margin:20px 0}
+.certificate-paper img{max-width:100px;max-height:100px;object-fit:contain}
+.certificate-footer{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-top:35px;text-align:left}
+.certificate-footer img{max-width:100px;max-height:65px}
+@media(max-width:600px){
+ main{padding:8px}.card{padding:16px}
+ .cert-actions button{flex:1}
+ .certificate-paper{padding:15px}
+ .certificate-paper h1{font-size:22px}
+ .certificate-footer{flex-wrap:wrap}
+}
+@media print{
+ body{background:white}
+ header,main,#certificateModal .modal-top,.modal-actions{display:none!important}
+ #certificateModal{display:block!important;position:static;background:white;padding:0}
+ .modal-box{box-shadow:none;margin:0;padding:0;max-width:none}
+ .certificate-paper{min-height:95vh;page-break-inside:avoid}
+}
+
+/* ===== PROFESSIONAL STUDENT DASHBOARD ===== */
+body{
+ background:#edf3fb;
+ color:#172b4d;
+ font-family:Inter,Segoe UI,Arial,sans-serif;
+}
+header{
+ background:linear-gradient(115deg,#102d59,#1764a5);
+ padding:20px 28px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ box-shadow:0 5px 20px #173f7825;
+}
+header strong{font-size:19px;letter-spacing:.7px}
+.logout{float:none;margin:0;background:#ffffff20;border:1px solid #ffffff55}
+main{
+ max-width:1280px;
+ margin:28px auto;
+ padding:0 20px;
+}
+.dashboard-grid{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 290px;
+ gap:22px;
+ align-items:start;
+}
+.dashboard-main{min-width:0}
+.dashboard-main .card{
+ border:1px solid #e5ebf4;
+ border-radius:17px;
+ padding:25px;
+ margin:0 0 20px;
+ box-shadow:0 7px 25px #18365b0b;
+}
+.dashboard-hero{
+ background:linear-gradient(120deg,#ffffff,#eaf3ff);
+ border:1px solid #dce9fa;
+ position:relative;
+ overflow:hidden;
+}
+.dashboard-hero h2{
+ color:#123c70;
+ font-size:27px;
+ margin:0 0 12px;
+}
+.dashboard-hero p{color:#61738c}
+.profile-card{
+ background:#fff;
+ border:1px solid #e2eaf5;
+ border-radius:19px;
+ padding:25px 20px;
+ text-align:center;
+ box-shadow:0 8px 28px #18365b12;
+ position:sticky;
+ top:20px;
+}
+.profile-top{
+ background:linear-gradient(130deg,#123b70,#287ac0);
+ height:85px;
+ border-radius:13px;
+ margin:-8px -8px 0;
+}
+.profile-photo-wrap{
+ width:118px;height:118px;
+ border-radius:50%;
+ padding:5px;
+ background:#fff;
+ margin:-57px auto 12px;
+ position:relative;
+ box-shadow:0 4px 18px #102d5930;
+}
+.profile-photo{
+ width:108px;height:108px;
+ border-radius:50%;
+ object-fit:cover;
+ display:block;
+ background:#e8eef7;
+}
+.profile-initial{
+ width:108px;height:108px;
+ border-radius:50%;
+ background:#e6effb;
+ color:#174b91;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:38px;
+ font-weight:800;
+}
+.profile-name{
+ font-size:20px;
+ color:#173f78;
+ font-weight:800;
+ margin:10px 0 5px;
+ overflow-wrap:anywhere;
+}
+.profile-label{
+ color:#8290a4;
+ font-size:11px;
+ text-transform:uppercase;
+ letter-spacing:1px;
+ font-weight:700;
+}
+.profile-id{
+ background:#edf4ff;
+ color:#174b91;
+ border:1px solid #d9e8fb;
+ padding:10px;
+ border-radius:10px;
+ margin:15px 0;
+ font-weight:800;
+ overflow-wrap:anywhere;
+}
+.profile-detail{
+ text-align:left;
+ border-top:1px solid #edf0f5;
+ padding:12px 2px;
+}
+.profile-detail span{
+ display:block;
+ font-size:11px;
+ color:#8290a4;
+ text-transform:uppercase;
+ margin-bottom:5px;
+ font-weight:700;
+}
+.profile-detail strong{
+ color:#344966;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+.profile-active{
+ display:inline-block;
+ background:#e8f8ef;
+ color:#16834a;
+ padding:7px 13px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:800;
+ margin-top:10px;
+}
+.progress{
+ height:13px;
+ background:#e8edf5;
+ border-radius:30px;
+}
+#bar{
+ background:linear-gradient(90deg,#1764a5,#27b58a);
+ border-radius:30px;
+ transition:width .4s;
+}
+.lesson{
+ border:1px solid #e5ebf4;
+ border-radius:12px;
+ padding:17px;
+ margin:12px 0;
+}
+.cert-card{
+ border-left:5px solid #2676ba;
+}
+@media(max-width:850px){
+ .dashboard-grid{grid-template-columns:1fr}
+ .profile-card{position:static;grid-row:1}
+ .dashboard-main{grid-row:2}
+}
+@media(max-width:600px){
+ header{padding:15px;gap:10px}
+ header strong{font-size:14px}
+ main{padding:0 11px;margin:16px auto}
+ .dashboard-main .card{padding:17px}
+ .profile-card{padding:20px}
+ .dashboard-hero h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+<header>
+<strong>ONKAR COMPUTER IT INSTITUTE</strong>
+<button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<main>
+<div class="dashboard-grid">
+<section class="dashboard-main">
+<div class="card dashboard-hero">
+<h2 id="welcome">Student Dashboard</h2>
+<p id="course"></p>
+<p id="progressText">Loading progress...</p>
+<div class="progress"><div id="bar"></div></div>
+</div>
+
+<!-- STUDENT CERTIFICATE SECTION -->
+<div class="card cert-card">
+<div class="cert-heading">
+<div class="cert-icon">🏅</div>
+<div>
+<h3 class="cert-title">My Certificate</h3>
+<p class="cert-subtitle">Official course completion certificate</p>
+</div>
+</div>
+<div id="certificateMessage">Checking certificate status...</div>
+<div id="certificateDetails" style="display:none"></div>
+<div class="cert-actions" id="certificateActions" style="display:none">
+<button type="button" onclick="viewCertificate()">View Certificate</button>
+<button type="button" class="btn-light" onclick="downloadCertificate()">Download PDF</button>
+<button type="button" class="btn-light" onclick="printCertificate()">Print</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Daily Study Lessons</h3>
+<div id="lessons">Loading lessons...</div>
+</div>
+</section>
+<aside class="profile-card">
+ <div class="profile-top"></div>
+ <div class="profile-photo-wrap">
+  <img id="profilePhoto" class="profile-photo" alt="Student Photo" style="display:none">
+  <div id="profileInitial" class="profile-initial">S</div>
+ </div>
+ <div class="profile-label">Student Profile</div>
+ <div class="profile-name" id="profileName">Student Name</div>
+ <div class="profile-id">STUDENT ID: <span id="profileId">Loading...</span></div>
+ <div class="profile-detail">
+  <span>Course</span>
+  <strong id="profileCourse">Loading...</strong>
+ </div>
+ <div class="profile-detail">
+  <span>Login Username</span>
+  <strong id="profileUsername">-</strong>
+ </div>
+ <div class="profile-active">● ACTIVE STUDENT</div>
+</aside>
+</div>
+</main>
+
+<div id="certificateModal">
+<div class="modal-box">
+<div class="modal-top">
+<strong>Certificate Preview</strong>
+<button type="button" class="btn-light" onclick="closeCertificate()">Close</button>
+</div>
+<div id="certificatePreview"></div>
+<div class="cert-actions modal-actions">
+<button type="button" onclick="printCertificate()">Print</button>
+<button type="button" class="btn-light" onclick="downloadCertificate()">Download PDF</button>
+</div>
+</div>
+</div>
+
+<script>
+let studentCertificate=null;
+
+
+function renderStudentExamCard(dash) {
+    const lessonBox = document.getElementById("lessons");
+    if (!lessonBox) return;
+
+    const oldCard = document.getElementById("studentExamCard");
+    if (oldCard) oldCard.remove();
+
+    const lessonCard = lessonBox.closest(".card") || lessonBox.parentElement;
+    const main = document.querySelector(".dashboard-main");
+    const card = document.createElement("div");
+
+    card.id = "studentExamCard";
+    card.className = "card";
+    card.style.borderLeft = "5px solid #2676ba";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Course Examination";
+    card.appendChild(heading);
+
+    const message = document.createElement("p");
+    const status = dash.student.examStatus;
+    const canStartExam = dash.student.examEligible === true && (status === "eligible" || dash.student.examRetakeAllowed === true);
+    if (canStartExam) {
+        message.textContent = "All course lessons completed. You can take your examination.";
+        const button = document.createElement("button");
+        button.textContent = "Start Exam";
+        button.type = "button";
+        button.style.cssText = "background:#1764a5;color:white;padding:12px 24px;border:0;border-radius:8px;font-weight:700;cursor:pointer;";
+        button.onclick = () => { location.href = "/exam/"; };
+        card.appendChild(message);
+        card.appendChild(button);
+    } else {
+        const messages = {
+            pending_review: "Your practical exam is awaiting Admin review.",
+            passed: "You have already passed the examination.",
+            retake_required: "Please contact Admin for exam retake permission.",
+            unavailable: "Exam questions are not available for your course yet.",
+            incomplete: "Complete all course lessons to unlock the examination."
+        };
+        message.textContent = messages[status] || messages.incomplete;
+        card.appendChild(message);
+    }
+
+    if (main && lessonCard) main.insertBefore(card, lessonCard);
+    else if (lessonCard && lessonCard.parentElement) {
+        lessonCard.parentElement.insertBefore(card, lessonCard);
+    }
+}
+
+async function loadDashboard(){
+ try{
+  const [dashRes,lessonRes]=await Promise.all([
+   fetch("/api/student/dashboard"),
+   fetch("/api/student/lessons")
+  ]);
+  if(dashRes.status===401||lessonRes.status===401){
+   location.href="/student/";
+   return;
+  }
+  const dash=await dashRes.json();
+  const lessonData=await lessonRes.json();
+  if(!dash.success||!lessonData.success) throw new Error("Unable to load dashboard.");
+
+  document.getElementById("welcome").textContent="Welcome, "+dash.student.name;
+
+  document.getElementById("profileName").textContent=dash.student.name||"Student";
+  document.getElementById("profileId").textContent=dash.student.id||"-";
+  document.getElementById("profileCourse").textContent=dash.student.course||"-";
+  document.getElementById("profileUsername").textContent=dash.student.username||"-";
+
+  const initial=(dash.student.name||"S").trim().charAt(0).toUpperCase();
+  document.getElementById("profileInitial").textContent=initial;
+
+  const photo=document.getElementById("profilePhoto");
+  const profileInitial=document.getElementById("profileInitial");
+  const photoSrc=String(dash.student.photo||"").trim();
+
+  photo.style.display="none";
+  profileInitial.style.display="flex";
+
+  if(photoSrc){
+    photo.onload=()=>{
+      photo.style.display="block";
+      profileInitial.style.display="none";
+    };
+
+    photo.onerror=()=>{
+      photo.style.display="none";
+      profileInitial.style.display="flex";
+      console.error("Student profile photo could not be loaded.");
+    };
+
+    photo.src=photoSrc;
+  }
+  document.getElementById("course").textContent="Course: "+dash.student.course;
+  document.getElementById("progressText").textContent=
+   dash.completedLessons+" / "+dash.totalLessons+" lessons completed ("+dash.progress+"%)";
+  document.getElementById("bar").style.width=dash.progress+"%";
+  renderStudentExamCard(dash);
+
+  const box=document.getElementById("lessons");
+  box.innerHTML="";
+  lessonData.lessons.forEach(item=>{
+   const div=document.createElement("div");
+   div.className="lesson";
+   const title=document.createElement("strong");
+   title.textContent="Day "+item.day+": "+item.title;
+   div.appendChild(title);
+   div.appendChild(document.createElement("br"));
+   const status=document.createElement("p");
+   status.textContent=item.completed?"Completed":item.locked?"Locked":"Available";
+   div.appendChild(status);
+   if(!item.locked){
+    const btn=document.createElement("button");
+    btn.textContent="Open Lesson";
+    btn.onclick=()=>openLesson(item.id);
+    div.appendChild(btn);
+   }
+   box.appendChild(div);
+  });
+ }catch(error){
+  document.getElementById("lessons").textContent=error.message;
+ }
+}
+
+async function loadStudentCertificate(){
+ const message=document.getElementById("certificateMessage");
+ const details=document.getElementById("certificateDetails");
+ const actions=document.getElementById("certificateActions");
+
+ try{
+  const response=await fetch("/api/student/certificate",{cache:"no-store"});
+  const data=await response.json();
+
+  if(response.status===401){
+   location.href="/student/";
+   return;
+  }
+  if(!response.ok||!data.success||!data.certificate){
+   message.textContent="Certificate Not Available";
+   return;
+  }
+
+  studentCertificate=data.certificate;
+  message.innerHTML='<span class="cert-status">CERTIFICATE ISSUED</span>';
+  details.style.display="block";
+
+  const rows=[
+   ["Student Name",studentCertificate.studentName],
+   ["Course",studentCertificate.courseName],
+   ["Certificate Number",studentCertificate.certificateNumber],
+   ["Completion Date",studentCertificate.completionDate],
+   ["Result",studentCertificate.resultStatus||"PASS"]
+  ];
+
+  details.innerHTML="";
+  rows.forEach(([label,value])=>{
+   if(value){
+    const line=document.createElement("div");
+    const strong=document.createElement("strong");
+    strong.textContent=label+": ";
+    line.appendChild(strong);
+    line.appendChild(document.createTextNode(value));
+    details.appendChild(line);
+   }
+  });
+  actions.style.display="flex";
+ }catch(error){
+  message.textContent="Unable to check certificate. Please try again.";
+ }
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
+}
+
+function certificateHTML(){
+ if(!studentCertificate)return "";
+ const c=studentCertificate;
+ const photo=c.studentPhoto?'<img src="'+escapeHTML(c.studentPhoto)+'" alt="Student Photo">':"";
+ const signature=c.studentSignature?'<img src="'+escapeHTML(c.studentSignature)+'" alt="Signature">':"";
+ const qr=c.qrCode?'<img src="'+escapeHTML(c.qrCode)+'" alt="QR Code">':"";
+
+ return `
+ <div class="certificate-paper">
+  <div>${photo}</div>
+  <h2>${escapeHTML(c.instituteName||"ONKAR COMPUTER IT INSTITUTE")}</h2>
+  <p>OFFICIAL COURSE COMPLETION CERTIFICATE</p>
+  <hr>
+  <h1>CERTIFICATE</h1>
+  <p>This is to certify that</p>
+  <div class="cert-name">${escapeHTML(c.studentName||"")}</div>
+  <p>has successfully completed the course</p>
+  <h2>${escapeHTML(c.courseName||"")}</h2>
+  <p>and has fulfilled the prescribed course requirements.</p>
+  <p><strong>Result:</strong> ${escapeHTML(c.resultStatus||"PASS")}</p>
+  <p><strong>Percentage:</strong> ${escapeHTML(c.percentage??"—")}%</p>
+  <p><strong>Certificate No:</strong> ${escapeHTML(c.certificateNumber||"")}</p>
+  <p><strong>Date of Completion:</strong> ${escapeHTML(c.completionDate||"")}</p>
+  <div class="certificate-footer">
+   <div>${signature}<p>Authorized Signature</p></div>
+   <div>${qr}<p>Certificate Verification</p></div>
+  </div>
+ </div>`;
+}
+
+function viewCertificate(){
+ if(!studentCertificate)return;
+ document.getElementById("certificatePreview").innerHTML=certificateHTML();
+ document.getElementById("certificateModal").style.display="block";
+}
+
+function closeCertificate(){
+ document.getElementById("certificateModal").style.display="none";
+}
+
+function printCertificate(){
+ if(!studentCertificate)return;
+ const win=window.open("","_blank");
+ if(!win){
+  alert("Please allow pop-ups to print or download your certificate.");
+  return;
+ }
+ win.document.open();
+ win.document.write(`<!DOCTYPE html><html><head><title>Certificate</title>
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <style>
+ body{font-family:Georgia,serif;margin:20px;color:#222}
+ .certificate-paper{border:8px double #173f78;padding:35px;text-align:center;min-height:90vh}
+ h1{color:#173f78;letter-spacing:2px}
+ h2{color:#173f78}
+ .cert-name{font-size:28px;font-weight:bold;color:#173f78;margin:20px 0}
+ img{max-width:100px;max-height:100px;object-fit:contain}
+ .certificate-footer{display:flex;justify-content:space-between;align-items:end;margin-top:35px;text-align:left}
+ @page{size:A4;margin:12mm}
+ @media print{body{margin:0}.certificate-paper{min-height:260mm}}
+
+/* ===== PROFESSIONAL STUDENT DASHBOARD ===== */
+body{
+ background:#edf3fb;
+ color:#172b4d;
+ font-family:Inter,Segoe UI,Arial,sans-serif;
+}
+header{
+ background:linear-gradient(115deg,#102d59,#1764a5);
+ padding:20px 28px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ box-shadow:0 5px 20px #173f7825;
+}
+header strong{font-size:19px;letter-spacing:.7px}
+.logout{float:none;margin:0;background:#ffffff20;border:1px solid #ffffff55}
+main{
+ max-width:1280px;
+ margin:28px auto;
+ padding:0 20px;
+}
+.dashboard-grid{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 290px;
+ gap:22px;
+ align-items:start;
+}
+.dashboard-main{min-width:0}
+.dashboard-main .card{
+ border:1px solid #e5ebf4;
+ border-radius:17px;
+ padding:25px;
+ margin:0 0 20px;
+ box-shadow:0 7px 25px #18365b0b;
+}
+.dashboard-hero{
+ background:linear-gradient(120deg,#ffffff,#eaf3ff);
+ border:1px solid #dce9fa;
+ position:relative;
+ overflow:hidden;
+}
+.dashboard-hero h2{
+ color:#123c70;
+ font-size:27px;
+ margin:0 0 12px;
+}
+.dashboard-hero p{color:#61738c}
+.profile-card{
+ background:#fff;
+ border:1px solid #e2eaf5;
+ border-radius:19px;
+ padding:25px 20px;
+ text-align:center;
+ box-shadow:0 8px 28px #18365b12;
+ position:sticky;
+ top:20px;
+}
+.profile-top{
+ background:linear-gradient(130deg,#123b70,#287ac0);
+ height:85px;
+ border-radius:13px;
+ margin:-8px -8px 0;
+}
+.profile-photo-wrap{
+ width:118px;height:118px;
+ border-radius:50%;
+ padding:5px;
+ background:#fff;
+ margin:-57px auto 12px;
+ position:relative;
+ box-shadow:0 4px 18px #102d5930;
+}
+.profile-photo{
+ width:108px;height:108px;
+ border-radius:50%;
+ object-fit:cover;
+ display:block;
+ background:#e8eef7;
+}
+.profile-initial{
+ width:108px;height:108px;
+ border-radius:50%;
+ background:#e6effb;
+ color:#174b91;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:38px;
+ font-weight:800;
+}
+.profile-name{
+ font-size:20px;
+ color:#173f78;
+ font-weight:800;
+ margin:10px 0 5px;
+ overflow-wrap:anywhere;
+}
+.profile-label{
+ color:#8290a4;
+ font-size:11px;
+ text-transform:uppercase;
+ letter-spacing:1px;
+ font-weight:700;
+}
+.profile-id{
+ background:#edf4ff;
+ color:#174b91;
+ border:1px solid #d9e8fb;
+ padding:10px;
+ border-radius:10px;
+ margin:15px 0;
+ font-weight:800;
+ overflow-wrap:anywhere;
+}
+.profile-detail{
+ text-align:left;
+ border-top:1px solid #edf0f5;
+ padding:12px 2px;
+}
+.profile-detail span{
+ display:block;
+ font-size:11px;
+ color:#8290a4;
+ text-transform:uppercase;
+ margin-bottom:5px;
+ font-weight:700;
+}
+.profile-detail strong{
+ color:#344966;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+.profile-active{
+ display:inline-block;
+ background:#e8f8ef;
+ color:#16834a;
+ padding:7px 13px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:800;
+ margin-top:10px;
+}
+.progress{
+ height:13px;
+ background:#e8edf5;
+ border-radius:30px;
+}
+#bar{
+ background:linear-gradient(90deg,#1764a5,#27b58a);
+ border-radius:30px;
+ transition:width .4s;
+}
+.lesson{
+ border:1px solid #e5ebf4;
+ border-radius:12px;
+ padding:17px;
+ margin:12px 0;
+}
+.cert-card{
+ border-left:5px solid #2676ba;
+}
+@media(max-width:850px){
+ .dashboard-grid{grid-template-columns:1fr}
+ .profile-card{position:static;grid-row:1}
+ .dashboard-main{grid-row:2}
+}
+@media(max-width:600px){
+ header{padding:15px;gap:10px}
+ header strong{font-size:14px}
+ main{padding:0 11px;margin:16px auto}
+ .dashboard-main .card{padding:17px}
+ .profile-card{padding:20px}
+ .dashboard-hero h2{font-size:23px}
+}
+</style></head><body>${certificateHTML()}
+ <script>window.onload=function(){setTimeout(function(){window.print()},400)};<\/script>
+ </body></html>`);
+ win.document.close();
+}
+
+function downloadCertificate(){
+ if(!studentCertificate)return;
+ printCertificate();
+}
+
+function openLesson(id){
+ location.href="/student/lesson.html?id="+encodeURIComponent(id);
+}
+
+async function logout(){
+ await fetch("/api/logout",{method:"POST"});
+ location.href="/student/";
+}
+
+loadDashboard();
+loadStudentCertificate();
+</script>
+</body>
+</html>

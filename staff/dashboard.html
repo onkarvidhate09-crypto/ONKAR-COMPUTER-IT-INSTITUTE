@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Dashboard | ONKAR COMPUTER IT INSTITUTE</title>
+  <link rel="stylesheet" href="staff.css">
+
+  <style>
+    .dashboard {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .welcome {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 15px #00000012;
+    }
+
+    .welcome h1 {
+      color: #075985;
+      margin-bottom: 8px;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .panel-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 3px 15px #00000012;
+    }
+
+    .panel-card h3 {
+      color: #075985;
+      margin-bottom: 12px;
+    }
+
+    .panel-card p {
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+
+    .panel-card a {
+      display: inline-block;
+      background: #075985;
+      color: white;
+      padding: 10px 18px;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .panel-card a:hover {
+      background: #0284c7;
+    }
+
+    .logout {
+      float: right;
+      background: #dc2626;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <h2>ONKAR COMPUTER IT INSTITUTE</h2>
+    <p>Staff Dashboard</p>
+  </header>
+
+  <main class="dashboard">
+
+    <section class="welcome">
+      <button class="logout" onclick="logout()">Logout</button>
+      <h1>Welcome, Staff!</h1>
+      <p>Staff Work Management Panel</p>
+    </section>
+
+    <section class="panel-grid">
+
+      <div class="panel-card">
+        <h3>New Admission</h3>
+        <p>नवीन विद्यार्थ्यांचा प्रवेश भरा.</p>
+        <a href="/staff/admission.html">Open Admission</a>
+      </div>
+
+      <div class="panel-card">
+        <h3>Student List</h3>
+        <p>तुम्ही भरलेल्या विद्यार्थ्यांची माहिती.</p>
+        <a href="/staff/students.html">View Students</a>
+      </div>
+
+      <div class="panel-card">
+        <h3>Attendance</h3>
+        <p>विद्यार्थ्यांची उपस्थिती नोंदवा.</p>
+        <a href="/staff/attendance.html">Open Attendance</a>
+      </div>
+
+      <div class="panel-card">
+        <h3>Exam Panel</h3>
+        <p>विद्यार्थ्यांच्या परीक्षेची माहिती.</p>
+        <a href="/exam/index.html">Open Exam</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 ONKAR COMPUTER IT INSTITUTE</p>
+  </footer>
+
+  <script>
+    function logout() {
+      if (confirm("तुम्हाला Logout करायचे आहे का?")) {
+        window.location.href = "/staff/index.html";
+      }
+    }
+  </script>
+
+</body>
+</html>

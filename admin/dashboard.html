@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | ONKAR COMPUTER IT INSTITUTE</title>
+<link rel="stylesheet" href="admin.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;display:block;color:#1e293b}
+.header{background:#123b70;color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.header h2{margin:0;font-size:22px}
+.header p{margin:5px 0 0;color:#dbeafe}
+.logout{background:#dc2626;color:white;border:0;padding:11px 20px;border-radius:7px;cursor:pointer}
+.container{max-width:1250px;margin:25px auto;padding:0 18px}
+.welcome{background:white;padding:25px;border-radius:12px;margin-bottom:22px;box-shadow:0 3px 12px #0000000c}
+.welcome h1{margin:0 0 8px;color:#123b70}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:25px}
+.stat{background:white;padding:20px;border-radius:10px;border-left:5px solid #2563eb;box-shadow:0 3px 12px #0000000c}
+.stat h3{margin:0 0 10px;font-size:15px;color:#64748b}
+.stat strong{font-size:28px;color:#123b70}
+.section-title{margin:28px 0 15px;color:#123b70}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.card{background:white;border-radius:12px;padding:22px;box-shadow:0 3px 12px #0000000c;border:1px solid #e2e8f0}
+.card .symbol{font-size:30px}
+.card h3{margin:12px 0 8px;color:#123b70}
+.card p{color:#64748b;line-height:1.5;min-height:42px}
+.card a{display:inline-block;background:#123b70;color:white;text-decoration:none;padding:10px 15px;border-radius:7px;font-size:14px}
+.card a:hover{background:#2563eb}
+footer{text-align:center;padding:25px;color:#64748b}
+@media(max-width:600px){.header{padding:16px}.header h2{font-size:17px}.welcome{padding:18px}}
+.exam-box{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0000000c;border:1px solid #e2e8f0;overflow-x:auto}
+.exam-table{width:100%;border-collapse:collapse;min-width:850px}
+.exam-table th,.exam-table td{padding:12px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:14px}
+.exam-table th{background:#eff6ff;color:#123b70}
+.exam-pass{color:#15803d;font-weight:bold}
+.exam-fail{color:#dc2626;font-weight:bold}
+.retake-btn{background:#2563eb;color:white;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+.retake-btn:disabled{opacity:.6;cursor:not-allowed}
+.exam-message{margin:12px 0;font-weight:bold}
+
+/* ===== ONKAR PREMIUM ADMIN DASHBOARD DESIGN ===== */
+
+body {
+    background: #f3f5fb !important;
+    color: #172554;
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.header {
+    background: linear-gradient(120deg, #101d45, #243b80 65%, #5146a5) !important;
+    padding: 24px 5% !important;
+    min-height: 105px;
+    box-shadow: 0 8px 28px rgba(22, 34, 82, .20);
+    border-bottom: 3px solid #8b7cf6;
+}
+
+.header h2 {
+    font-size: 23px !important;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.header p {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-top: 8px !important;
+    color: #c7d2fe !important;
+}
+
+.logout {
+    background: #ef4444 !important;
+    padding: 12px 24px !important;
+    border-radius: 10px !important;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.logout:hover {
+    background: #dc2626 !important;
+    transform: translateY(-2px);
+}
+
+.container {
+    width: 94%;
+    max-width: 1450px !important;
+    margin: 32px auto !important;
+    padding: 0 12px !important;
+}
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #ffffff, #eef2ff) !important;
+    border: 1px solid #dbe4ff;
+    border-radius: 20px !important;
+    padding: 34px !important;
+    box-shadow: 0 8px 30px rgba(30, 50, 100, .07) !important;
+}
+
+.welcome:after {
+    content: "";
+    position: absolute;
+    right: -45px;
+    top: -80px;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, .09);
+}
+
+.welcome h1 {
+    font-size: 29px;
+    font-weight: 800;
+    color: #172554 !important;
+}
+
+.welcome p {
+    color: #64748b;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+}
+
+.section-title {
+    color: #172554 !important;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 35px 0 17px !important;
+    padding-left: 13px;
+    border-left: 5px solid #6366f1;
+}
+
+.stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+}
+
+.stat {
+    position: relative;
+    overflow: hidden;
+    min-height: 125px;
+    padding: 24px !important;
+    border: 1px solid #e5e7eb;
+    border-left: 0 !important;
+    border-radius: 17px !important;
+    background: #fff;
+    box-shadow: 0 7px 24px rgba(30, 41, 90, .07) !important;
+    transition: .25s;
+}
+
+.stat:nth-child(1) { border-bottom: 4px solid #2563eb; }
+.stat:nth-child(2) { border-bottom: 4px solid #f59e0b; }
+.stat:nth-child(3) { border-bottom: 4px solid #10b981; }
+.stat:nth-child(4) { border-bottom: 4px solid #8b5cf6; }
+
+.stat:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(30, 41, 90, .12) !important;
+}
+
+.stat h3 {
+    color: #64748b !important;
+    font-size: 13px !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 34px !important;
+    color: #172554 !important;
+    margin-top: 12px;
+}
+
+.grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+    gap: 20px !important;
+}
+
+.card {
+    position: relative;
+    background: #ffffff !important;
+    border: 1px solid #e4e8f3 !important;
+    border-radius: 17px !important;
+    padding: 25px !important;
+    box-shadow: 0 7px 24px rgba(30, 41, 90, .06) !important;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(30, 41, 90, .12) !important;
+    border-color: #c7d2fe !important;
+}
+
+.card .symbol {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #eef2ff;
+    font-size: 29px;
+}
+
+.card:nth-child(2) .symbol {
+    background: #ecfdf5;
+}
+
+.card:nth-child(3) .symbol {
+    background: #fff7ed;
+}
+
+.card h3 {
+    color: #172554 !important;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 17px 0 9px !important;
+}
+
+.card p {
+    color: #64748b !important;
+    font-size: 13px;
+    line-height: 1.8 !important;
+    min-height: 55px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 10px;
+    background: linear-gradient(110deg, #243b80, #6366f1) !important;
+    color: white !important;
+    padding: 11px 18px !important;
+    border-radius: 9px !important;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.card a:hover {
+    background: #172554 !important;
+    transform: translateY(-2px);
+}
+
+.exam-box {
+    background: #fff !important;
+    border: 1px solid #e4e8f3 !important;
+    border-radius: 17px !important;
+    padding: 22px !important;
+    box-shadow: 0 7px 24px rgba(30, 41, 90, .06) !important;
+}
+
+.exam-table {
+    border-collapse: separate !important;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+.exam-table th {
+    background: #172554 !important;
+    color: #fff !important;
+    padding: 16px !important;
+    font-size: 13px !important;
+    white-space: nowrap;
+}
+
+.exam-table td {
+    padding: 15px !important;
+    color: #334155;
+    font-size: 13px !important;
+}
+
+.exam-table tbody tr:nth-child(even) {
+    background: #f8faff;
+}
+
+.exam-table tbody tr:hover {
+    background: #eef2ff;
+}
+
+.retake-btn {
+    background: #4f46e5 !important;
+    border-radius: 8px !important;
+    padding: 9px 14px !important;
+    font-weight: 700;
+}
+
+.exam-pass {
+    color: #059669 !important;
+}
+
+.exam-fail {
+    color: #dc2626 !important;
+}
+
+.exam-message {
+    color: #475569;
+    padding: 8px 0 15px;
+}
+
+footer {
+    background: #101d45;
+    color: #cbd5e1 !important;
+    margin-top: 45px;
+    padding: 24px !important;
+    font-size: 13px;
+}
+
+#ecCertificateMount {
+    border-radius: 16px;
+    min-width: 0;
+}
+
+@media(max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media(max-width: 600px) {
+    .header {
+        padding: 18px !important;
+    }
+
+    .header h2 {
+        font-size: 17px !important;
+    }
+
+    .header p {
+        font-size: 10px;
+    }
+
+    .container {
+        width: 100%;
+        margin: 20px auto !important;
+        padding: 0 13px !important;
+    }
+
+    .welcome {
+        padding: 22px !important;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .section-title {
+        font-size: 17px;
+        margin-top: 27px !important;
+    }
+
+    .stats {
+        gap: 12px !important;
+    }
+
+    .stat {
+        padding: 16px !important;
+        min-height: 105px;
+    }
+
+    .stat h3 {
+        font-size: 11px !important;
+    }
+
+    .stat strong {
+        font-size: 27px !important;
+    }
+
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .card {
+        padding: 20px !important;
+    }
+
+    .exam-box {
+        padding: 12px !important;
+    }
+}
+
+/* ===== END ONKAR PREMIUM DESIGN ===== */
+
+/* ONKAR PROFESSIONAL GOLD CERTIFICATE */
+#ecCertificateMount #ecDemoCertificate {
+    background: linear-gradient(120deg,#92400e,#d4a72c,#92400e);
+    color: white;
+    border: 1px solid #b8860b;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-weight: 800;
+    margin: 8px;
+    cursor: pointer;
+}
+.ec-pro-certificate {
+    width: 100%;
+    max-width: 1120px;
+    min-height: 760px;
+    margin: 25px auto;
+    padding: 13px;
+    background: #bd9136;
+    box-shadow: 0 12px 35px #0002;
+    box-sizing: border-box;
+    color: #172b4d;
+    font-family: Georgia, "Times New Roman", serif;
+}
+.ec-pro-inner {
+    min-height: 730px;
+    position: relative;
+    box-sizing: border-box;
+    padding: 30px 48px 22px;
+    text-align: center;
+    border: 3px double #bd9136;
+    outline: 1px solid #bd9136;
+    outline-offset: -9px;
+    background: #fffdf6;
+}
+.ec-pro-topline {
+    color: #99701e;
+    font-size: 10px;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+.ec-pro-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 12px;
+}
+.ec-pro-logo {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 3px solid #bd9136;
+    border-radius: 50%;
+    color: #9a6c13;
+    font-family: Georgia,serif;
+    font-size: 24px;
+    font-weight: bold;
+}
+.ec-pro-institute {
+    color: #172b4d;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.ec-pro-location {
+    color: #92702c;
+    font: bold 10px Arial,sans-serif;
+    letter-spacing: 4px;
+    margin-top: 5px;
+}
+.ec-pro-divider {
+    margin: 16px auto;
+    max-width: 580px;
+    border-top: 1px solid #c6a65d;
+    color: #bd9136;
+    height: 1px;
+}
+.ec-pro-divider span {
+    position: relative;
+    top: -12px;
+    padding: 0 14px;
+    background: #fffdf6;
+}
+.ec-pro-kicker {
+    font: bold 11px Arial,sans-serif;
+    letter-spacing: 5px;
+    color: #a27b2d;
+}
+.ec-pro-heading {
+    color: #172b4d;
+    font-size: 54px;
+    line-height: 1.15;
+    font-weight: bold;
+    letter-spacing: 7px;
+    margin-top: 7px;
+}
+.ec-pro-subheading {
+    color: #a27b2d;
+    font: bold 15px Arial,sans-serif;
+    letter-spacing: 6px;
+}
+.ec-pro-intro {
+    margin: 18px 0 4px;
+    font-size: 16px;
+    font-style: italic;
+}
+.ec-pro-student {
+    color: #9b711e;
+    font-size: 34px;
+    font-weight: bold;
+    margin: 8px 0;
+    text-transform: uppercase;
+}
+.ec-pro-underline {
+    width: 55%;
+    border-bottom: 1px solid #bd9136;
+    margin: 0 auto;
+}
+.ec-pro-description {
+    max-width: 720px;
+    margin: 15px auto;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.ec-pro-details {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 8px;
+    max-width: 850px;
+    margin: 20px auto;
+}
+.ec-pro-details div {
+    border: 1px solid #e2d2a8;
+    background: #fffaf0;
+    padding: 10px 5px;
+}
+.ec-pro-details small,.ec-pro-details strong {
+    display: block;
+}
+.ec-pro-details small {
+    font: bold 9px Arial,sans-serif;
+    color: #94702c;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+.ec-pro-details strong {
+    font: bold 13px Arial,sans-serif;
+    color: #172b4d;
+}
+.ec-pro-bottom {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 18px;
+    max-width: 850px;
+    margin: 25px auto 12px;
+}
+.ec-pro-sign,.ec-pro-verify {
+    width: 145px;
+    text-align: center;
+}
+.ec-pro-signline {
+    border-top: 1px solid #172b4d;
+    margin-bottom: 7px;
+}
+.ec-pro-sign strong,.ec-pro-sign small,.ec-pro-verify small {
+    display: block;
+    font-family: Arial,sans-serif;
+}
+.ec-pro-sign strong {
+    font-size: 11px;
+}
+.ec-pro-sign small,.ec-pro-verify small {
+    font-size: 8px;
+    margin-top: 4px;
+}
+.ec-pro-seal {
+    width: 90px;
+    height: 90px;
+    border: 3px double #b58a31;
+    outline: 1px solid #b58a31;
+    outline-offset: 4px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #a07825;
+    font: bold 10px Arial,sans-serif;
+}
+.ec-pro-seal div {
+    font-size: 15px;
+}
+.ec-pro-seal span {
+    font-size: 8px;
+}
+.ec-pro-qr {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 4px;
+}
+.ec-pro-demo-qr {
+    display: grid;
+    place-items: center;
+    border: 5px solid #172b4d;
+    background: repeating-conic-gradient(#172b4d 0 25%,white 0 50%) 0 0/12px 12px;
+}
+.ec-pro-demo-qr span {
+    background: white;
+    padding: 4px;
+    font: bold 10px Arial,sans-serif;
+}
+.ec-pro-no-photo {
+    display: grid;
+    place-items: center;
+    border: 1px dashed #bd9136;
+    background: #f5ecd7;
+    color: #92702c;
+    font: bold 11px Arial,sans-serif;
+}
+.ec-pro-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #c6a65d;
+    padding-top: 9px;
+    color: #806124;
+    font: bold 9px Arial,sans-serif;
+    letter-spacing: 1px;
+}
+.ec-pro-watermark {
+    color: #b45309;
+    font: bold 10px Arial,sans-serif;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+.ec-pro-actions {
+    text-align: center;
+    margin: 15px auto 25px;
+}
+.ec-pro-actions button {
+    padding: 12px 28px;
+    background: #17365f;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.ec-pro-actions span {
+    display: block;
+    margin-top: 8px;
+    color: #a16207;
+    font-size: 12px;
+}
+@media print {
+    @page { size: A4 landscape; margin: 5mm; }
+    body * { visibility: hidden !important; }
+    #ecPrintCertificate, #ecPrintCertificate * {
+        visibility: visible !important;
+    }
+    #ecPrintCertificate {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+    #ecPrintCertificate .ec-pro-inner {
+        min-height: 185mm !important;
+    }
+    .ec-pro-actions { display: none !important; }
+}
+@media(max-width:700px) {
+    .ec-pro-inner { padding: 25px 15px; }
+    .ec-pro-heading { font-size: 35px; }
+    .ec-pro-institute { font-size: 16px; }
+    .ec-pro-student { font-size: 24px; }
+    .ec-pro-details { grid-template-columns: repeat(2,1fr); }
+    .ec-pro-bottom { gap: 8px; }
+}
+</style>
+<style id="onkar-certificate-pro-design">
+/* ONKAR-CERTIFICATE-PRO-DESIGN */
+
+#ecCertificateMount {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+#ecCertificateMount #ecCertificates {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 26px !important;
+    margin: 0 !important;
+    border: 1px solid #e0e7ff !important;
+    border-radius: 18px !important;
+    background: linear-gradient(145deg,#ffffff,#f8faff) !important;
+    box-shadow: 0 8px 28px rgba(30,58,138,.09) !important;
+    border-top: 5px solid #4338ca !important;
+}
+
+/* Main heading */
+#ecCertificateMount #ecCertificates > h2 {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 0 0 12px !important;
+    padding-bottom: 16px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    color: #172554 !important;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+}
+
+#ecCertificateMount #ecCertificates > h2::before {
+    content: "🎓";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #eef2ff;
+    font-size: 23px;
+}
+
+#ecCertificateMount #ecCertificates > p:not(.ec-message) {
+    color: #64748b !important;
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+}
+
+/* Search area */
+#ecCertificateMount #ecCertificates .ec-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+    margin: 18px 0 !important;
+    padding: 17px !important;
+    background: #f1f5ff !important;
+    border: 1px solid #dbeafe !important;
+    border-radius: 13px !important;
+}
+
+#ecCertificateMount #ecCertificateNumber {
+    flex: 1 1 260px !important;
+    width: auto !important;
+    min-width: 180px !important;
+    min-height: 44px !important;
+    padding: 12px 15px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    color: #172554 !important;
+    font-size: 14px !important;
+    outline: none !important;
+}
+
+#ecCertificateMount #ecCertificateNumber:focus {
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 3px #4f46e522 !important;
+}
+
+#ecCertificateMount #ecFindCertificate {
+    min-height: 44px !important;
+    padding: 11px 20px !important;
+    border-radius: 9px !important;
+    background: linear-gradient(120deg,#2563eb,#4338ca) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+}
+
+/* Refresh button */
+#ecCertificateMount #ecLoadCertificates {
+    min-height: 42px !important;
+    padding: 10px 18px !important;
+    margin: 5px 0 20px !important;
+    border-radius: 9px !important;
+    background: #0f766e !important;
+    color: white !important;
+    font-weight: 700 !important;
+}
+
+/* Status message */
+#ecCertificateMount .ec-message {
+    color: #0369a1 !important;
+    font-weight: 600 !important;
+}
+
+/* Sub headings */
+#ecCertificateMount #ecCertificates > h3 {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    margin: 25px 0 13px !important;
+    padding: 13px 15px !important;
+    border-radius: 10px !important;
+    background: #eef2ff !important;
+    border-left: 4px solid #4f46e5 !important;
+    color: #1e3a8a !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+
+#ecCertificateMount #ecCertificates > h3:nth-of-type(1)::before {
+    content: "🏆";
+}
+
+#ecCertificateMount #ecCertificates > h3:nth-of-type(2)::before {
+    content: "📜";
+}
+
+/* Dynamic tables */
+#ecCertificateMount #ecCertificates .ec-table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    margin: 12px 0 22px !important;
+    background: #fff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+#ecCertificateMount #ecCertificates .ec-table th {
+    padding: 13px 12px !important;
+    background: #1e3a8a !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+}
+
+#ecCertificateMount #ecCertificates .ec-table td {
+    padding: 12px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    color: #334155 !important;
+    font-size: 13px !important;
+}
+
+#ecCertificateMount #ecCertificates .ec-table tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+#ecCertificateMount #ecCertificates .ec-table tr:hover td {
+    background: #f8faff !important;
+}
+
+/* General buttons */
+#ecCertificateMount #ecCertificates button {
+    transition: .2s ease !important;
+    font-weight: 600 !important;
+}
+
+#ecCertificateMount #ecCertificates button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+/* Certificate preview */
+#ecCertificateMount #ecCertificatePreview {
+    width: 100% !important;
+    margin-top: 22px !important;
+}
+
+#ecCertificateMount #ecCertificatePreview .ec-preview {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 15px auto !important;
+    padding: 30px !important;
+    border: 5px double #b45309 !important;
+    border-radius: 12px !important;
+    background: #fffdf7 !important;
+    box-shadow: 0 5px 20px #00000012 !important;
+    text-align: center !important;
+}
+
+#ecCertificateMount #ecCertificatePreview > button {
+    padding: 12px 25px !important;
+    border-radius: 9px !important;
+    background: #15803d !important;
+    color: #fff !important;
+}
+
+/* Mobile */
+@media(max-width:700px) {
+    #ecCertificateMount #ecCertificates {
+        padding: 15px !important;
+    }
+
+    #ecCertificateMount #ecCertificates > h2 {
+        font-size: 19px !important;
+    }
+
+    #ecCertificateMount #ecCertificates .ec-row {
+        padding: 12px !important;
+    }
+
+    #ecCertificateMount #ecFindCertificate,
+    #ecCertificateMount #ecLoadCertificates {
+        width: 100% !important;
+    }
+
+    #ecCertificateMount #ecCertificates .ec-table {
+        display: block !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+    }
+
+    #ecCertificateMount #ecCertificatePreview .ec-preview {
+        padding: 15px !important;
+    }
+}
+
+/* END ONKAR-CERTIFICATE-PRO-DESIGN */
+
+/* ONKAR PROFESSIONAL GOLD CERTIFICATE */
+#ecCertificateMount #ecDemoCertificate {
+    background: linear-gradient(120deg,#92400e,#d4a72c,#92400e);
+    color: white;
+    border: 1px solid #b8860b;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-weight: 800;
+    margin: 8px;
+    cursor: pointer;
+}
+.ec-pro-certificate {
+    width: 100%;
+    max-width: 1120px;
+    min-height: 760px;
+    margin: 25px auto;
+    padding: 13px;
+    background: #bd9136;
+    box-shadow: 0 12px 35px #0002;
+    box-sizing: border-box;
+    color: #172b4d;
+    font-family: Georgia, "Times New Roman", serif;
+}
+.ec-pro-inner {
+    min-height: 730px;
+    position: relative;
+    box-sizing: border-box;
+    padding: 30px 48px 22px;
+    text-align: center;
+    border: 3px double #bd9136;
+    outline: 1px solid #bd9136;
+    outline-offset: -9px;
+    background: #fffdf6;
+}
+.ec-pro-topline {
+    color: #99701e;
+    font-size: 10px;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+.ec-pro-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 12px;
+}
+.ec-pro-logo {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 3px solid #bd9136;
+    border-radius: 50%;
+    color: #9a6c13;
+    font-family: Georgia,serif;
+    font-size: 24px;
+    font-weight: bold;
+}
+.ec-pro-institute {
+    color: #172b4d;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.ec-pro-location {
+    color: #92702c;
+    font: bold 10px Arial,sans-serif;
+    letter-spacing: 4px;
+    margin-top: 5px;
+}
+.ec-pro-divider {
+    margin: 16px auto;
+    max-width: 580px;
+    border-top: 1px solid #c6a65d;
+    color: #bd9136;
+    height: 1px;
+}
+.ec-pro-divider span {
+    position: relative;
+    top: -12px;
+    padding: 0 14px;
+    background: #fffdf6;
+}
+.ec-pro-kicker {
+    font: bold 11px Arial,sans-serif;
+    letter-spacing: 5px;
+    color: #a27b2d;
+}
+.ec-pro-heading {
+    color: #172b4d;
+    font-size: 54px;
+    line-height: 1.15;
+    font-weight: bold;
+    letter-spacing: 7px;
+    margin-top: 7px;
+}
+.ec-pro-subheading {
+    color: #a27b2d;
+    font: bold 15px Arial,sans-serif;
+    letter-spacing: 6px;
+}
+.ec-pro-intro {
+    margin: 18px 0 4px;
+    font-size: 16px;
+    font-style: italic;
+}
+.ec-pro-student {
+    color: #9b711e;
+    font-size: 34px;
+    font-weight: bold;
+    margin: 8px 0;
+    text-transform: uppercase;
+}
+.ec-pro-underline {
+    width: 55%;
+    border-bottom: 1px solid #bd9136;
+    margin: 0 auto;
+}
+.ec-pro-description {
+    max-width: 720px;
+    margin: 15px auto;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.ec-pro-details {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 8px;
+    max-width: 850px;
+    margin: 20px auto;
+}
+.ec-pro-details div {
+    border: 1px solid #e2d2a8;
+    background: #fffaf0;
+    padding: 10px 5px;
+}
+.ec-pro-details small,.ec-pro-details strong {
+    display: block;
+}
+.ec-pro-details small {
+    font: bold 9px Arial,sans-serif;
+    color: #94702c;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+.ec-pro-details strong {
+    font: bold 13px Arial,sans-serif;
+    color: #172b4d;
+}
+.ec-pro-bottom {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 18px;
+    max-width: 850px;
+    margin: 25px auto 12px;
+}
+.ec-pro-sign,.ec-pro-verify {
+    width: 145px;
+    text-align: center;
+}
+.ec-pro-signline {
+    border-top: 1px solid #172b4d;
+    margin-bottom: 7px;
+}
+.ec-pro-sign strong,.ec-pro-sign small,.ec-pro-verify small {
+    display: block;
+    font-family: Arial,sans-serif;
+}
+.ec-pro-sign strong {
+    font-size: 11px;
+}
+.ec-pro-sign small,.ec-pro-verify small {
+    font-size: 8px;
+    margin-top: 4px;
+}
+.ec-pro-seal {
+    width: 90px;
+    height: 90px;
+    border: 3px double #b58a31;
+    outline: 1px solid #b58a31;
+    outline-offset: 4px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #a07825;
+    font: bold 10px Arial,sans-serif;
+}
+.ec-pro-seal div {
+    font-size: 15px;
+}
+.ec-pro-seal span {
+    font-size: 8px;
+}
+.ec-pro-qr {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 4px;
+}
+.ec-pro-demo-qr {
+    display: grid;
+    place-items: center;
+    border: 5px solid #172b4d;
+    background: repeating-conic-gradient(#172b4d 0 25%,white 0 50%) 0 0/12px 12px;
+}
+.ec-pro-demo-qr span {
+    background: white;
+    padding: 4px;
+    font: bold 10px Arial,sans-serif;
+}
+.ec-pro-no-photo {
+    display: grid;
+    place-items: center;
+    border: 1px dashed #bd9136;
+    background: #f5ecd7;
+    color: #92702c;
+    font: bold 11px Arial,sans-serif;
+}
+.ec-pro-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #c6a65d;
+    padding-top: 9px;
+    color: #806124;
+    font: bold 9px Arial,sans-serif;
+    letter-spacing: 1px;
+}
+.ec-pro-watermark {
+    color: #b45309;
+    font: bold 10px Arial,sans-serif;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+.ec-pro-actions {
+    text-align: center;
+    margin: 15px auto 25px;
+}
+.ec-pro-actions button {
+    padding: 12px 28px;
+    background: #17365f;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.ec-pro-actions span {
+    display: block;
+    margin-top: 8px;
+    color: #a16207;
+    font-size: 12px;
+}
+@media print {
+    @page { size: A4 landscape; margin: 5mm; }
+    body * { visibility: hidden !important; }
+    #ecPrintCertificate, #ecPrintCertificate * {
+        visibility: visible !important;
+    }
+    #ecPrintCertificate {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+    #ecPrintCertificate .ec-pro-inner {
+        min-height: 185mm !important;
+    }
+    .ec-pro-actions { display: none !important; }
+}
+@media(max-width:700px) {
+    .ec-pro-inner { padding: 25px 15px; }
+    .ec-pro-heading { font-size: 35px; }
+    .ec-pro-institute { font-size: 16px; }
+    .ec-pro-student { font-size: 24px; }
+    .ec-pro-details { grid-template-columns: repeat(2,1fr); }
+    .ec-pro-bottom { gap: 8px; }
+}
+</style>
+
+<style id="ec-certificate-menu-popup-style">
+.ec-certificate-menu-card {
+  grid-column: 1 / -1;
+  border: 1px solid #e8d5a3 !important;
+  border-top: 5px solid #b8860b !important;
+  border-radius: 16px !important;
+  background: linear-gradient(135deg,#fffdf6,#fff7df) !important;
+  padding: 25px !important;
+  box-shadow: 0 8px 25px rgba(120,85,20,.10) !important;
+}
+.ec-certificate-menu-card h3 {
+  color: #17365f !important;
+  font-size: 21px !important;
+  font-weight: 800 !important;
+}
+.ec-certificate-menu-card p {
+  color: #64748b;
+  line-height: 1.7;
+}
+.ec-open-certificate-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(120deg,#17365f,#2563eb);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 14px #17365f30;
+}
+.ec-open-certificate-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+.ec-certificate-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(8,18,38,.78);
+  padding: 22px;
+  overflow-y: auto;
+  align-items: flex-start;
+  justify-content: center;
+}
+.ec-certificate-modal.is-open {
+  display: flex;
+}
+.ec-certificate-modal-content {
+  width: min(1200px,100%);
+  margin: 15px auto;
+  background: #f8fafc;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 25px 80px #0007;
+}
+.ec-certificate-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 24px;
+  background: linear-gradient(120deg,#142b4d,#234c78);
+  color: white;
+}
+.ec-certificate-modal-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.ec-certificate-modal-header p {
+  margin: 5px 0 0;
+  color: #dbeafe;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.ec-certificate-close {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ffffff66;
+  border-radius: 10px;
+  background: #ffffff18;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+#ecCertificateMount {
+  padding: 20px;
+  box-sizing: border-box;
+}
+#ecCertificateMount #ecCertificates {
+  margin: 0 !important;
+}
+@media(max-width:700px) {
+  .ec-certificate-modal { padding: 7px; }
+  .ec-certificate-modal-content { margin: 3px auto; }
+  .ec-certificate-modal-header { padding: 14px; }
+  .ec-certificate-modal-header h2 { font-size: 18px; }
+  #ecCertificateMount { padding: 9px; }
+}
+</style>
+
+</head>
+<body>
+
+<header class="header">
+  <div>
+    <h2>ONKAR COMPUTER IT INSTITUTE</h2>
+    <p>ADMIN MANAGEMENT PANEL</p>
+  </div>
+  <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+  <h1>Welcome, Admin!</h1>
+  <p>संस्थेतील सर्व कामांचे नियंत्रण या Admin Panel मधून होईल.</p>
+</section>
+
+<h2 class="section-title">Dashboard Overview</h2>
+
+<section class="stats">
+  <div class="stat"><h3>Total Students</h3><strong id="totalStudents">--</strong></div>
+  <div class="stat"><h3>Pending Approval</h3><strong id="pendingStudents">--</strong></div>
+  <div class="stat"><h3>Approved Students</h3><strong id="approvedStudents">--</strong></div>
+  <div class="stat"><h3>Total Staff</h3><strong id="totalStaff">--</strong></div>
+</section>
+
+<h2 class="section-title">Student Management</h2>
+<section class="grid">
+
+  <div class="card">
+    <div class="symbol">&#128104;&#8205;&#127891;</div>
+    <h3>Student Approval</h3>
+    <p>नवीन Admission तपासा आणि विद्यार्थ्यांना Approve किंवा Reject करा.</p>
+    <a href="/admin/student-approval.html">Open Approval</a>
+  </div>
+
+  <div class="card">
+    <div class="symbol">&#128218;</div>
+    <h3>Daily Study Management</h3>
+    <p>विद्यार्थ्यांसाठी रोजचे नवीन Lessons आणि Practical जोडा.</p>
+    <a href="/admin/daily-study.html">Add Daily Study</a>
+  </div>
+
+  <div class="card">
+    <div class="symbol">&#128202;</div>
+    <h3>Student Progress</h3>
+    <p>विद्यार्थ्यांचा Daily Study आणि Course Progress तपासा.</p>
+    <a href="/admin/student-progress.html">View Progress</a>
+  </div>
+
+</section>
+
+<h2 class="section-title">Exam Management - Student Results</h2>
+<section class="exam-box">
+  <p id="examMessage" class="exam-message">Exam results loading...</p>
+  <table class="exam-table">
+    <thead>
+      <tr>
+        <th>Student Name</th>
+        <th>Course</th>
+        <th>Score</th>
+        <th>Percentage</th>
+        <th>Result</th>
+        <th>Date</th>
+        <th>Retake Permission</th>
+      </tr>
+    </thead>
+    <tbody id="examResultsBody">
+      <tr><td colspan="7">Loading results...</td></tr>
+    </tbody>
+  </table>
+</section>
+<h2 class="section-title">Exam Panel</h2>
+<section class="grid">
+  <div class="card">
+    <div class="symbol">&#128221;</div>
+    <h3>Course Exam Panel</h3>
+    <p>Course-wise MCQ Exam तयार करा, विद्यार्थ्यांना Exam Permission द्या आणि Practical Answers तपासा.</p>
+    <a href="/admin/exam-panel.html">Open Exam Panel</a>
+  </div>
+</section>
+<h2 class="section-title">Staff Management</h2>
+<section class="grid">
+
+  <div class="card">
+    <div class="symbol">&#128104;&#8205;&#128188;</div>
+    <h3>Staff Management</h3>
+    <p>नवीन Staff तयार करा, ID Password द्या आणि Staff माहिती व्यवस्थापित करा.</p>
+    <a href="/admin/staff-management.html">Manage Staff</a>
+  </div>
+
+  <div class="card">
+    <div class="symbol">&#128203;</div>
+    <h3>Attendance Reports</h3>
+    <p>Staff ने घेतलेल्या विद्यार्थ्यांची Present आणि Absent हजेरी तपासा.</p>
+    <a href="/admin/attendance.html">View Attendance</a>
+  </div>
+
+</section>
+
+
+<!-- PREMIUM CERTIFICATE MANAGEMENT MENU CARD -->
+<section class="grid" id="certificateManagementMenu">
+  <div class="card ec-certificate-menu-card">
+    <div class="symbol">🎓</div>
+    <h3>Certificate Management</h3>
+    <p>विद्यार्थ्यांचे Professional Certificate, Demo Preview, QR Verification आणि Print व्यवस्थापन.</p>
+    <button type="button" class="ec-open-certificate-btn"
+      onclick="openCertificateManagement()">
+      OPEN CERTIFICATE MANAGEMENT
+    </button>
+  </div>
+</section>
+
+<!-- CERTIFICATE MANAGEMENT POPUP -->
+<div id="ecCertificateModal" class="ec-certificate-modal"
+     onclick="closeCertificateManagement(event)">
+  <div class="ec-certificate-modal-content"
+       onclick="event.stopPropagation()">
+
+    <div class="ec-certificate-modal-header">
+      <div>
+        <h2>🎓 Certificate Management</h2>
+        <p>ONKAR COMPUTER IT INSTITUTE</p>
+      </div>
+      <button type="button" class="ec-certificate-close"
+        onclick="closeCertificateManagement()">✕</button>
+    </div>
+
+    <div id="ecCertificateMount"></div>
+
+  </div>
+</div>
+
+</main>
+
+<footer>
+  &copy; 2026 ONKAR COMPUTER IT INSTITUTE
+</footer>
+
+<script>
+function openCertificateManagement(){
+  const modal = document.getElementById("ecCertificateModal");
+  if(!modal) return;
+  modal.classList.add("is-open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeCertificateManagement(event){
+  if(event && event.target &&
+     event.target.id !== "ecCertificateModal") return;
+
+  const modal = document.getElementById("ecCertificateModal");
+  if(!modal) return;
+  modal.classList.remove("is-open");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", function(event){
+  if(event.key === "Escape"){
+    closeCertificateManagement();
+  }
+});
+
+function logout(){
+  if(confirm("तुम्हाला Logout करायचे आहे का?")){
+    fetch("/api/logout",{method:"POST",credentials:"same-origin"})
+      .finally(()=>location.href="/admin/index.html");
+  }
+}
+
+function comingSoon(event,name){
+  event.preventDefault();
+  alert(name+" विभाग पुढील टप्प्यात जोडला जाईल.");
+}
+
+function escapeExamText(value){
+  return String(value ?? "").replace(/[&<>"']/g, function(ch){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+  });
+}
+
+async function loadExamResults(){
+  const body = document.getElementById("examResultsBody");
+  const message = document.getElementById("examMessage");
+
+  try{
+    const response = await fetch("/api/admin/results", {
+      credentials:"same-origin"
+    });
+    const data = await response.json();
+
+    if(!response.ok || data.success === false){
+      throw new Error(data.message || "Could not load exam results.");
+    }
+
+    const results = Array.isArray(data.results) ? data.results : [];
+
+    if(results.length === 0){
+      body.innerHTML = '<tr><td colspan="7">अजून कोणताही Exam Result उपलब्ध नाही.</td></tr>';
+      message.textContent = "Total Results: 0";
+      return;
+    }
+
+    body.innerHTML = results.map(function(r){
+      const passed = r.passed === true;
+      const resultLabel = passed ? "PASS" : "FAIL";
+      const resultClass = passed ? "exam-pass" : "exam-fail";
+      const date = r.date ? new Date(r.date).toLocaleDateString("en-IN") : "-";
+
+      const action = '<button class="retake-btn" data-student-id="' + escapeExamText(r.studentId) + '">Allow Retake</button>';
+
+      return '<tr>' +
+        '<td>' + escapeExamText(r.studentName || "Unknown") + '</td>' +
+        '<td>' + escapeExamText(r.course || "-") + '</td>' +
+        '<td>' + escapeExamText(r.score) + ' / ' + escapeExamText(r.total) + '</td>' +
+        '<td>' + escapeExamText(r.percentage) + '%</td>' +
+        '<td class="' + resultClass + '">' + resultLabel + '</td>' +
+        '<td>' + escapeExamText(date) + '</td>' +
+        '<td>' + action + '</td>' +
+      '</tr>';
+    }).join("");
+
+    message.textContent = "Total Exam Results: " + results.length;
+
+  }catch(error){
+    body.innerHTML = '<tr><td colspan="7">Results load झाल्यावर विद्यार्थ्याला पुन्हा Exam देण्याची परवानगी द्यायची आहे का?</td></tr>';
+    message.textContent = error.message;
+  }
+}
+
+document.getElementById("examResultsBody").addEventListener("click", async function(event){
+  const button = event.target.closest(".retake-btn");
+  if(!button) return;
+
+  const studentId = button.getAttribute("data-student-id");
+  if(!studentId) return;
+  if(!confirm("Allow this student to retake the exam?")) return;
+
+  button.disabled = true;
+  button.textContent = "Processing...";
+
+  try{
+    const response = await fetch(
+      "/api/admin/students/" + encodeURIComponent(studentId) + "/exam-retake",
+      {
+        method:"POST",
+        credentials:"same-origin",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({})
+      }
+    );
+
+    const data = await response.json();
+
+    if(!response.ok || data.success === false){
+      throw new Error(data.message || "Retake permission failed.");
+    }
+
+    button.outerHTML = '<span class="exam-pass">Retake Permission Granted</span>';
+    document.getElementById("examMessage").textContent =
+      data.message || "Retake permission granted successfully.";
+
+  }catch(error){
+    alert(error.message);
+    button.disabled = false;
+    button.textContent = "Allow Retake";
+  }
+});
+
+loadExamResults();
+async function loadOverview(){
+  try{
+    const response=await fetch("/api/admin/dashboard",{credentials:"same-origin"});
+    if(!response.ok)return;
+    const data=await response.json();
+    const d=data.dashboard||data;
+    if(document.getElementById("totalStudents"))document.getElementById("totalStudents").textContent=d.totalStudents??"--";
+    if(document.getElementById("pendingStudents"))document.getElementById("pendingStudents").textContent=d.pendingStudents??"--";
+    if(document.getElementById("approvedStudents"))document.getElementById("approvedStudents").textContent=d.approvedStudents??"--";
+    if(document.getElementById("totalStaff"))document.getElementById("totalStaff").textContent=d.totalStaff??"--";
+  }catch(e){console.log("Dashboard summary not connected yet");}
+}
+loadOverview();
+</script>
+<script src="/admin/exam-certificate.js?v=20261212-cert-merge"></script>
+</body>
+</html>

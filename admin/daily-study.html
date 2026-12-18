@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Study Management</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#f4f6fb;font-family:Arial,sans-serif;color:#222}
+.container{max-width:1000px;margin:auto}
+.header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{color:#173b70}
+.back{background:#173b70;color:white;padding:11px 16px;border-radius:7px;text-decoration:none}
+.info{background:#e8f1ff;padding:13px;border-radius:8px;margin:18px 0}
+.lesson{background:white;padding:18px;margin:12px 0;border-radius:10px;box-shadow:0 2px 8px #0001;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.lesson h3{margin:0 0 8px}
+.status{font-size:13px;color:#666}
+.upload{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{border:0;padding:10px 14px;border-radius:6px;cursor:pointer;color:white;background:#1769aa}
+.delete{background:#c62828}
+button:disabled{opacity:.5;cursor:not-allowed}
+input[type=file]{max-width:220px}
+#message{padding:12px;border-radius:7px;display:none;background:#e8f1ff}
+@media(max-width:600px){body{padding:12px}.lesson{align-items:flex-start}.upload{width:100%}input[type=file]{max-width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Daily Study PDF Management</h1>
+<a class="back" href="/admin/dashboard.html">Back to Dashboard</a>
+</div>
+<div class="info">Admin: प्रत्येक दिवसासाठी PDF Upload करा. नवीन PDF अपलोड केल्यास जुनी PDF Replace होईल.</div>
+<div id="message"></div>
+<div id="lessons">Loading lessons...</div>
+</div>
+
+<script>
+const box=document.getElementById("lessons");
+const message=document.getElementById("message");
+
+function showMessage(text,ok=true){
+ message.style.display="block";
+ message.style.color=ok?"#17652b":"#b00020";
+ message.textContent=text;
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[ch]);
+}
+
+async function loadLessons(){
+ try{
+  const response=await fetch("/api/admin/lessons",{credentials:"same-origin"});
+  const data=await response.json();
+  if(!response.ok||!data.success) throw new Error(data.message||"Unable to load lessons.");
+
+  const lessons=data.lessons||[];
+  box.innerHTML="";
+
+  lessons.sort((a,b)=>Number(a.day)-Number(b.day)).forEach(lesson=>{
+   const row=document.createElement("section");
+   row.className="lesson";
+
+   const details=document.createElement("div");
+   const heading=document.createElement("h3");
+   heading.textContent="Day "+lesson.day+": "+lesson.title;
+   const status=document.createElement("div");
+   status.className="status";
+   status.textContent=lesson.pdfFileName
+    ?"PDF Uploaded: "+(lesson.pdfOriginalName||lesson.pdfFileName)
+    :"PDF Not Uploaded";
+   details.append(heading,status);
+
+   const controls=document.createElement("div");
+   controls.className="upload";
+
+   const file=document.createElement("input");
+   file.type="file";
+   file.accept="application/pdf,.pdf";
+   file.id="pdf-"+lesson.id;
+
+   const upload=document.createElement("button");
+   upload.textContent=lesson.pdfFileName?"Replace PDF":"Upload PDF";
+   upload.onclick=()=>uploadPDF(lesson.id,file,upload);
+
+   controls.append(file,upload);
+
+   if(lesson.pdfFileName){
+    const del=document.createElement("button");
+    del.className="delete";
+    del.textContent="Delete PDF";
+    del.onclick=()=>deletePDF(lesson.id,del);
+    controls.append(del);
+   }
+
+   row.append(details,controls);
+   box.append(row);
+  });
+
+  if(!lessons.length) box.textContent="No lessons found.";
+ }catch(error){
+  box.textContent=error.message;
+ }
+}
+
+async function uploadPDF(id,file,button){
+ if(!file.files.length){
+  showMessage("कृपया PDF निवडा.",false);
+  return;
+ }
+ const selected=file.files[0];
+ if(selected.type!=="application/pdf"&&!selected.name.toLowerCase().endsWith(".pdf")){
+  showMessage("फक्त PDF फाईल निवडा.",false);
+  return;
+ }
+ if(selected.size>20*1024*1024){
+  showMessage("PDF फाईल 20 MB पेक्षा लहान असावी.",false);
+  return;
+ }
+
+ const form=new FormData();
+ form.append("pdf",selected);
+ button.disabled=true;
+ button.textContent="Uploading...";
+
+ try{
+  const response=await fetch("/api/admin/lessons/"+id+"/pdf",{
+   method:"POST",body:form,credentials:"same-origin"
+  });
+  const data=await response.json();
+  if(!response.ok||!data.success) throw new Error(data.message||"Upload failed.");
+  showMessage("PDF Upload यशस्वी!");
+  await loadLessons();
+ }catch(error){
+  showMessage(error.message,false);
+  button.disabled=false;
+  button.textContent="Upload PDF";
+ }
+}
+
+async function deletePDF(id,button){
+ if(!confirm("या दिवसाची PDF Delete करायची आहे का?")) return;
+ button.disabled=true;
+ try{
+  const response=await fetch("/api/admin/lessons/"+id+"/pdf",{
+   method:"DELETE",credentials:"same-origin"
+  });
+  const data=await response.json();
+  if(!response.ok||!data.success) throw new Error(data.message||"Delete failed.");
+  showMessage("PDF Delete झाली.");
+  await loadLessons();
+ }catch(error){
+  showMessage(error.message,false);
+  button.disabled=false;
+ }
+}
+
+loadLessons();
+</script>
+</body>
+</html>
